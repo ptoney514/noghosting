@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Download Template — NoGhosting.org</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700;8..60,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #2c3e50;
+    --navy-dark: #1a2533;
+    --coral: #e07254;
+    --coral-hover: #c9583d;
+    --coral-light: #fdf0ec;
+    --gray-50: #f8fafb;
+    --gray-100: #f1f4f7;
+    --gray-200: #e2e8f0;
+    --gray-300: #cbd5e0;
+    --gray-400: #a0aec0;
+    --gray-500: #718096;
+    --gray-600: #4a5568;
+    --gray-700: #2d3748;
+    --white: #ffffff;
+    --green-bg: #f0faf4;
+    --green-border: #c6f6d5;
+    --green-text: #276749;
+    --blue-bg: #ebf4ff;
+    --blue-border: #bee3f8;
+    --blue-text: #2b6cb0;
+    --amber-bg: #fffbeb;
+    --amber-border: #fde68a;
+    --amber-text: #92400e;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.06), 0 2px 4px rgba(0,0,0,0.04);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', -apple-system, sans-serif;
+    color: var(--gray-700);
+    background: var(--gray-50);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 0 2rem;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+    background: rgba(255,255,255,0.92);
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+    text-decoration: none;
+  }
+
+  .nav-brand-name {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 800;
+    font-size: 1.35rem;
+    color: var(--navy-dark);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-brand-tld {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--coral);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--gray-500);
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--coral);
+  }
+
+  /* ─── BREADCRUMB ─── */
+  .breadcrumb {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    color: var(--gray-400);
+  }
+
+  .breadcrumb a {
+    color: var(--gray-500);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .breadcrumb a:hover { color: var(--coral); }
+
+  .breadcrumb svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  .breadcrumb .current {
+    color: var(--gray-600);
+    font-weight: 500;
+  }
+
+  /* ─── MAIN CONTAINER ─── */
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2rem 2rem 4rem;
+  }
+
+  /* ─── HERO CARD ─── */
+  .hero-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 2.5rem 3rem;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--coral), #f4a261);
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--coral-light);
+    color: var(--coral);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 100px;
+    margin-bottom: 1.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .hero-badge svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .hero-title {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 700;
+    font-size: 1.85rem;
+    color: var(--navy-dark);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.65rem;
+    line-height: 1.25;
+  }
+
+  .hero-desc {
+    color: var(--gray-500);
+    font-size: 1.02rem;
+    max-width: 580px;
+    line-height: 1.65;
+    margin-bottom: 1.75rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--coral);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    box-shadow: 0 2px 8px rgba(224,114,84,0.25);
+  }
+
+  .btn-primary:hover {
+    background: var(--coral-hover);
+    box-shadow: 0 4px 14px rgba(224,114,84,0.35);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    color: var(--gray-500);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--gray-200);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--gray-300);
+    color: var(--gray-700);
+    background: var(--gray-100);
+  }
+
+  .btn-secondary svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .file-meta {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--gray-100);
+  }
+
+  .file-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.8rem;
+    color: var(--gray-400);
+  }
+
+  .file-meta-item svg {
+    width: 14px;
+    height: 14px;
+    opacity: 0.6;
+  }
+
+  /* ─── SECTION ─── */
+  .section {
+    margin-bottom: 2rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+  }
+
+  .section-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .section-icon.coral {
+    background: var(--coral-light);
+    color: var(--coral);
+  }
+
+  .section-icon.blue {
+    background: var(--blue-bg);
+    color: var(--blue-text);
+  }
+
+  .section-icon.green {
+    background: var(--green-bg);
+    color: var(--green-text);
+  }
+
+  .section-title {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--navy-dark);
+    letter-spacing: -0.01em;
+  }
+
+  /* ─── TABLE PREVIEW ─── */
+  .table-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .table-card-header {
+    padding: 1rem 1.25rem;
+    background: var(--gray-50);
+    border-bottom: 1px solid var(--gray-200);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .table-card-header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--gray-600);
+  }
+
+  .table-card-header-left svg {
+    width: 16px;
+    height: 16px;
+    color: var(--gray-400);
+  }
+
+  .table-card-count {
+    font-size: 0.78rem;
+    color: var(--gray-400);
+    font-weight: 500;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+
+  thead th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gray-400);
+    border-bottom: 1px solid var(--gray-200);
+    white-space: nowrap;
+    background: var(--white);
+    position: sticky;
+    top: 0;
+  }
+
+  tbody td {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--gray-100);
+    white-space: nowrap;
+    color: var(--gray-600);
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+
+  tbody tr:hover { background: var(--gray-50); }
+
+  .cell-name {
+    font-weight: 600;
+    color: var(--navy-dark);
+  }
+
+  .cell-email {
+    color: var(--blue-text);
+    font-family: 'DM Sans', monospace;
+    font-size: 0.82rem;
+  }
+
+  .cell-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .status-rejected {
+    background: #fef2f2;
+    color: #b91c1c;
+  }
+
+  .status-interview {
+    background: #eff6ff;
+    color: #1d4ed8;
+  }
+
+  .status-applied {
+    background: var(--gray-100);
+    color: var(--gray-500);
+  }
+
+  .status-screen {
+    background: #fefce8;
+    color: #a16207;
+  }
+
+  .status-hired {
+    background: #f0fdf4;
+    color: #15803d;
+  }
+
+  .table-fade {
+    position: relative;
+  }
+
+  .table-fade::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 50px;
+    background: linear-gradient(transparent, var(--white));
+    pointer-events: none;
+  }
+
+  .table-footer {
+    padding: 0.75rem 1.25rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--gray-400);
+    border-top: 1px solid var(--gray-100);
+  }
+
+  /* ─── COLUMN SPECS ─── */
+  .columns-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .col-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.15rem;
+    transition: all 0.2s;
+  }
+
+  .col-card:hover {
+    border-color: var(--gray-300);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .col-card-name {
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--navy-dark);
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .col-card-name code {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.72rem;
+    background: var(--gray-100);
+    color: var(--gray-500);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+
+  .col-card-required {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--coral);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .col-card-desc {
+    font-size: 0.82rem;
+    color: var(--gray-500);
+    line-height: 1.5;
+  }
+
+  .col-card-example {
+    margin-top: 6px;
+    font-size: 0.78rem;
+    color: var(--gray-400);
+  }
+
+  .col-card-example span {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.74rem;
+    background: var(--gray-50);
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: var(--gray-600);
+  }
+
+  /* ─── STEPS ─── */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .step {
+    display: flex;
+    gap: 1rem;
+    position: relative;
+  }
+
+  .step-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .step-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.82rem;
+    flex-shrink: 0;
+    z-index: 1;
+  }
+
+  .step-num.coral {
+    background: var(--coral);
+    color: var(--white);
+  }
+
+  .step-connector {
+    width: 2px;
+    flex: 1;
+    background: var(--gray-200);
+    margin: 4px 0;
+    min-height: 16px;
+  }
+
+  .step:last-child .step-connector { display: none; }
+
+  .step-content {
+    padding-bottom: 1.5rem;
+    flex: 1;
+  }
+
+  .step:last-child .step-content { padding-bottom: 0; }
+
+  .step-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--navy-dark);
+    margin-bottom: 4px;
+    line-height: 32px;
+  }
+
+  .step-desc {
+    font-size: 0.88rem;
+    color: var(--gray-500);
+    line-height: 1.6;
+  }
+
+  .step-desc code {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.8rem;
+    background: var(--gray-100);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--gray-600);
+  }
+
+  /* ─── CALLOUT ─── */
+  .callout {
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .callout svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .callout.green {
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+    color: var(--green-text);
+  }
+
+  .callout.amber {
+    background: var(--amber-bg);
+    border: 1px solid var(--amber-border);
+    color: var(--amber-text);
+  }
+
+  .callout.blue {
+    background: var(--blue-bg);
+    border: 1px solid var(--blue-border);
+    color: var(--blue-text);
+  }
+
+  .callout strong {
+    font-weight: 700;
+  }
+
+  /* ─── STATUS GRID ─── */
+  .status-examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .status-tag {
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 100px;
+    background: var(--gray-100);
+    color: var(--gray-600);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--gray-200);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--gray-400);
+    background: var(--white);
+  }
+
+  footer a {
+    color: var(--coral);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  footer a:hover { text-decoration: underline; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 640px) {
+    .hero-card { padding: 2rem 1.5rem; }
+    .columns-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 1.5rem; }
+    .container { padding: 1.5rem 1rem 3rem; }
+    .hero-actions { flex-direction: column; align-items: stretch; }
+    .file-meta { flex-wrap: wrap; gap: 0.75rem; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.82rem; }
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-card { animation: fadeUp 0.5s ease-out; }
+  .section:nth-child(1) { animation: fadeUp 0.5s ease-out 0.1s both; }
+  .section:nth-child(2) { animation: fadeUp 0.5s ease-out 0.2s both; }
+  .section:nth-child(3) { animation: fadeUp 0.5s ease-out 0.3s both; }
+  .section:nth-child(4) { animation: fadeUp 0.5s ease-out 0.4s both; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <span class="nav-brand-name">NoGhosting</span>
+    <span class="nav-brand-tld">.org</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Upload</a></li>
+    <li><a href="#">Dashboard</a></li>
+    <li><a href="#">History</a></li>
+    <li><a href="#" class="active">Settings</a></li>
+  </ul>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="#">Upload</a>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+  <span class="current">Download Template</span>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+  <!-- HERO / DOWNLOAD CARD -->
+  <div class="hero-card">
+    <div class="hero-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      Template File
+    </div>
+    <h1 class="hero-title">Candidate List Template</h1>
+    <p class="hero-desc">
+      Download our ready-to-fill CSV template, paste in your candidate data, and upload it back to generate personalized rejection emails in minutes.
+    </p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download Template (.csv)
+      </a>
+      <a href="#" class="btn-secondary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Copy headers to clipboard
+      </a>
+    </div>
+    <div class="file-meta">
+      <div class="file-meta-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        sample-candidates.csv
+      </div>
+      <div class="file-meta-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        5 columns · 15 sample rows
+      </div>
+      <div class="file-meta-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        No macros, plain CSV
+      </div>
+    </div>
+  </div>
+
+  <!-- PREVIEW TABLE -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon coral">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+      </div>
+      <h2 class="section-title">Template Preview</h2>
+    </div>
+    <div class="table-card">
+      <div class="table-card-header">
+        <div class="table-card-header-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          sample-candidates.csv
+        </div>
+        <span class="table-card-count">Showing 5 of 15 rows</span>
+      </div>
+      <div class="table-wrap table-fade">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Position</th>
+              <th>Status</th>
+              <th>Applied Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cell-name">Sarah Chen</td>
+              <td class="cell-email">sarah.chen@email.com</td>
+              <td>Senior Software Engineer</td>
+              <td><span class="cell-status status-rejected">Final Round — Rejected</span></td>
+              <td>2024-01-05</td>
+            </tr>
+            <tr>
+              <td class="cell-name">Marcus Johnson</td>
+              <td class="cell-email">marcus.j@email.com</td>
+              <td>Senior Software Engineer</td>
+              <td><span class="cell-status status-interview">Technical Interview Complete</span></td>
+              <td>2024-01-08</td>
+            </tr>
+            <tr>
+              <td class="cell-name">Emily Rodriguez</td>
+              <td class="cell-email">e.rodriguez@email.com</td>
+              <td>Product Manager</td>
+              <td><span class="cell-status status-screen">Offer Declined by Candidate</span></td>
+              <td>2024-01-03</td>
+            </tr>
+            <tr>
+              <td class="cell-name">David Kim</td>
+              <td class="cell-email">david.kim@email.com</td>
+              <td>Product Manager</td>
+              <td><span class="cell-status status-screen">Phone Screen</span></td>
+              <td>2024-01-15</td>
+            </tr>
+            <tr>
+              <td class="cell-name">Amanda Foster</td>
+              <td class="cell-email">amanda.f@email.com</td>
+              <td>UX Designer</td>
+              <td><span class="cell-status status-interview">Portfolio Review</span></td>
+              <td>2024-01-12</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-footer">+ 10 more sample rows in template</div>
+    </div>
+  </div>
+
+  <!-- COLUMN REFERENCE -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon blue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </div>
+      <h2 class="section-title">Column Reference</h2>
+    </div>
+    <div class="columns-grid">
+      <div class="col-card">
+        <div class="col-card-name">
+          Name
+          <span class="col-card-required">Required</span>
+        </div>
+        <p class="col-card-desc">Candidate's full name. Used in the email greeting and body.</p>
+        <p class="col-card-example">e.g. <span>Sarah Chen</span></p>
+      </div>
+      <div class="col-card">
+        <div class="col-card-name">
+          Email
+          <span class="col-card-required">Required</span>
+        </div>
+        <p class="col-card-desc">Email address where the rejection message will be sent.</p>
+        <p class="col-card-example">e.g. <span>sarah.chen@email.com</span></p>
+      </div>
+      <div class="col-card">
+        <div class="col-card-name">
+          Position
+          <span class="col-card-required">Required</span>
+        </div>
+        <p class="col-card-desc">The role they applied for. Referenced in the email body.</p>
+        <p class="col-card-example">e.g. <span>Senior Software Engineer</span></p>
+      </div>
+      <div class="col-card">
+        <div class="col-card-name">
+          Status
+          <code>optional</code>
+        </div>
+        <p class="col-card-desc">How far the candidate progressed. Determines email tone.</p>
+        <div class="status-examples">
+          <span class="status-tag">Applied</span>
+          <span class="status-tag">Phone Screen</span>
+          <span class="status-tag">Final Round</span>
+          <span class="status-tag">Custom…</span>
+        </div>
+      </div>
+      <div class="col-card" style="grid-column: 1 / -1;">
+        <div class="col-card-name">
+          Applied Date
+          <code>optional</code>
+        </div>
+        <p class="col-card-desc">Date the candidate originally applied. Helps personalize the message with timeline context. Use <code>YYYY-MM-DD</code> format.</p>
+        <p class="col-card-example">e.g. <span>2024-01-05</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon green">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      </div>
+      <h2 class="section-title">How to Use</h2>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-line">
+          <div class="step-num coral">1</div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-title">Download the template</div>
+          <p class="step-desc">Click the download button above. The file will open in Excel, Google Sheets, or any spreadsheet app.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-line">
+          <div class="step-num coral">2</div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-title">Replace the sample data</div>
+          <p class="step-desc">Delete the example rows and paste in your own candidate data. Keep the header row (<code>Name, Email, Position, Status, Applied Date</code>) exactly as-is.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-line">
+          <div class="step-num coral">3</div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-title">Export from your ATS (optional)</div>
+          <p class="step-desc">Most ATS platforms (Greenhouse, Lever, Ashby, etc.) let you export candidate lists as CSV. Just rename the columns to match our template.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-line">
+          <div class="step-num coral">4</div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-title">Upload to NoGhosting</div>
+          <p class="step-desc">Head back to the <a href="#" style="color: var(--coral); font-weight: 600; text-decoration: none;">Upload page</a> and drop your file into the upload zone. We'll take it from there.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="section">
+    <div class="callout green" style="margin-bottom: 12px;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <div><strong>Privacy note —</strong> Your candidate data is processed entirely in-browser. We never store names, emails, or any PII on our servers.</div>
+    </div>
+    <div class="callout amber">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <div><strong>Don't change the headers —</strong> The first row must contain the exact column names shown above. Adding extra columns is fine; they'll be ignored.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Need help? <a href="#">Contact support</a> · <a href="#">View docs</a></p>
+</footer>
+
+</body>
+</html>
