@@ -1,74 +1,54 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { query } from '@/lib/db/client'
-
-interface DbSentEmail {
-  id: string
-  candidate_name: string
-  position: string
-  stage: string
-  subject: string
-  sent_at: string
-}
+import { db } from '@/db'
+import { emails, candidates, requisitions } from '@/db/schema'
+import { eq, desc, sql, and, gte } from 'drizzle-orm'
 
 export async function GET(request: NextRequest) {
-  // For development without database
-  if (!process.env.DATABASE_URL) {
-    // Return mock data
-    return NextResponse.json({
-      emails: [
-        {
-          id: '1',
-          candidateName: 'John Doe',
-          position: 'Software Engineer',
-          stage: 'interviewed',
-          subject: 'Thank you for interviewing with us, John',
-          sentAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000)
-        },
-        {
-          id: '2',
-          candidateName: 'Jane Smith',
-          position: 'Product Manager',
-          stage: 'finalist',
-          subject: 'Thank you for interviewing with us, Jane',
-          sentAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000)
-        },
-        {
-          id: '3',
-          candidateName: 'Bob Johnson',
-          position: 'Designer',
-          stage: 'applied',
-          subject: 'Your application to Acme Corp',
-          sentAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000)
-        }
-      ]
-    })
-  }
+  const search = request.nextUrl.searchParams.get('search') || ''
+  const days = request.nextUrl.searchParams.get('days')
 
   try {
-    // TODO: Get user_id from session
-    const userId = null
+    const conditions = [eq(emails.status, 'sent')]
 
-    const sentEmails = await query<DbSentEmail>(
-      `SELECT id, candidate_name, position, stage, subject, sent_at
-       FROM sent_emails
-       ${userId ? 'WHERE user_id = $1' : ''}
-       ORDER BY sent_at DESC
-       LIMIT 500`,
-      userId ? [userId] : []
-    )
+    if (days) {
+      const daysAgo = new Date()
+      daysAgo.setDate(daysAgo.getDate() - parseInt(days))
+      conditions.push(gte(emails.sentAt, daysAgo))
+    }
 
-    const emails = sentEmails.map(e => ({
-      id: e.id,
-      candidateName: e.candidate_name,
-      position: e.position,
-      stage: e.stage,
-      subject: e.subject,
-      sentAt: new Date(e.sent_at)
-    }))
+    if (search) {
+      conditions.push(
+        sql`(
+          ${candidates.fullName} ilike ${'%' + search + '%'}
+          or ${candidates.email} ilike ${'%' + search + '%'}
+          or ${requisitions.title} ilike ${'%' + search + '%'}
+          or ${emails.subject} ilike ${'%' + search + '%'}
+        )`
+      )
+    }
 
-    return NextResponse.json({ emails })
+    const rows = await db
+      .select({
+        id: emails.id,
+        subject: emails.subject,
+        body: emails.body,
+        sentAt: emails.sentAt,
+        candidateName: candidates.fullName,
+        candidateEmail: candidates.email,
+        stage: candidates.stage,
+        position: requisitions.title,
+        reqNumber: requisitions.reqNumber,
+      })
+      .from(emails)
+      .innerJoin(candidates, eq(emails.candidateId, candidates.id))
+      .innerJoin(requisitions, eq(emails.requisitionId, requisitions.id))
+      .where(and(...conditions))
+      .orderBy(desc(emails.sentAt))
+      .limit(500)
+
+    return NextResponse.json({ emails: rows })
   } catch (error) {
-    console.error('Error fetching email history:', error)
+    console.error('Error fetching history:', error)
     return NextResponse.json(
       { error: 'Failed to fetch email history' },
       { status: 500 }
