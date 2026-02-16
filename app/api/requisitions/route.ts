@@ -24,7 +24,14 @@ export async function GET() {
       .groupBy(requisitions.id)
       .orderBy(requisitions.createdAt)
 
-    return NextResponse.json({ requisitions: rows })
+    const typedRows = rows.map(row => ({
+      ...row,
+      candidateCount: Number(row.candidateCount),
+      sentCount: Number(row.sentCount),
+      pendingCount: Number(row.pendingCount),
+    }))
+
+    return NextResponse.json({ requisitions: typedRows })
   } catch (error) {
     console.error('Error fetching requisitions:', error)
     return NextResponse.json(
