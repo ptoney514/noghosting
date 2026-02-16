@@ -1,102 +1,111 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
-import { Card, CardHeader } from '@/components/ui/Card'
-import { Button } from '@/components/ui/Button'
-import { Select } from '@/components/ui/Select'
-import { ColumnMapping, ParsedData } from '@/types/candidate'
-import {
-  detectColumnMapping,
-  validateMapping,
-  saveMappingPreferences
-} from '@/lib/parsers/columnDetection'
+import { useCallback, useState } from 'react'
+import Link from 'next/link'
+
+interface UploadResult {
+  requisitionsCreated: number
+  requisitionsUpdated: number
+  candidatesCreated: number
+  candidatesUpdated: number
+  filteredOut: number
+  warnings?: string[]
+}
 
 export default function UploadPage() {
-  const router = useRouter()
-  const [parsedData, setParsedData] = useState<ParsedData | null>(null)
-  const [fileName, setFileName] = useState<string>('')
-  const [mapping, setMapping] = useState<ColumnMapping>({
-    name: null,
-    email: null,
-    position: null,
-    status: null,
-    appliedDate: null
-  })
-  const [errors, setErrors] = useState<string[]>([])
+  const [isDragOver, setIsDragOver] = useState(false)
+  const [isUploading, setIsUploading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [result, setResult] = useState<UploadResult | null>(null)
+  const [fileName, setFileName] = useState<string | null>(null)
 
-  useEffect(() => {
-    // Load data from sessionStorage
-    const data = sessionStorage.getItem('uploadedData')
-    const name = sessionStorage.getItem('uploadedFileName')
-
-    if (!data) {
-      router.push('/')
+  const uploadFile = useCallback(async (file: File) => {
+    if (!file.name.endsWith('.csv') && !file.name.endsWith('.xlsx')) {
+      setError('Please upload a CSV or XLSX file exported from Oracle Recruiting Cloud.')
       return
     }
 
-    const parsed = JSON.parse(data) as ParsedData
-    setParsedData(parsed)
-    setFileName(name || 'Unknown file')
+    setError(null)
+    setIsUploading(true)
+    setFileName(file.name)
 
-    // Auto-detect column mapping
-    const detected = detectColumnMapping(parsed.headers)
-    setMapping(detected)
-  }, [router])
+    try {
+      const formData = new FormData()
+      formData.append('file', file)
 
-  const handleMappingChange = (field: keyof ColumnMapping, value: string) => {
-    setMapping(prev => ({
-      ...prev,
-      [field]: value || null
-    }))
-    setErrors([])
-  }
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        body: formData,
+      })
 
-  const handleContinue = () => {
-    const validation = validateMapping(mapping)
-    if (!validation.valid) {
-      setErrors(validation.errors)
-      return
+      const data = await res.json()
+
+      if (!res.ok) {
+        setError(data.error || 'Upload failed')
+        setIsUploading(false)
+        return
+      }
+
+      setResult(data)
+    } catch {
+      setError('Network error. Please try again.')
+    } finally {
+      setIsUploading(false)
     }
+  }, [])
 
-    // Save mapping preferences
-    saveMappingPreferences(mapping)
+  const handleDragOver = useCallback((e: React.DragEvent) => {
+    e.preventDefault()
+    setIsDragOver(true)
+  }, [])
 
-    // Store mapping in sessionStorage
-    sessionStorage.setItem('columnMapping', JSON.stringify(mapping))
+  const handleDragLeave = useCallback((e: React.DragEvent) => {
+    e.preventDefault()
+    setIsDragOver(false)
+  }, [])
 
-    router.push('/review')
+  const handleDrop = useCallback(
+    (e: React.DragEvent) => {
+      e.preventDefault()
+      setIsDragOver(false)
+      const file = e.dataTransfer.files[0]
+      if (file) uploadFile(file)
+    },
+    [uploadFile]
+  )
+
+  const handleFileInput = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      const file = e.target.files?.[0]
+      if (file) uploadFile(file)
+    },
+    [uploadFile]
+  )
+
+  const handleReset = () => {
+    setResult(null)
+    setError(null)
+    setFileName(null)
   }
-
-  if (!parsedData) {
-    return (
-      <div className="flex items-center justify-center min-h-[50vh]">
-        <div className="animate-spin w-8 h-8 border-4 border-coral border-t-transparent rounded-full" />
-      </div>
-    )
-  }
-
-  const columnOptions = [
-    { value: '', label: 'Select column...' },
-    ...parsedData.headers.map(h => ({ value: h, label: h }))
-  ]
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-navy mb-2">Map Your Columns</h1>
-        <p className="text-gray-600">
-          We&apos;ve detected your columns automatically. Please confirm or adjust the mapping below.
+    <div className="max-w-2xl mx-auto px-4 py-16">
+      <div className="mb-8 text-center">
+        <h1 className="text-3xl font-bold text-navy mb-2 font-serif">
+          Import Candidates
+        </h1>
+        <p className="text-navy-500">
+          Upload your Oracle Recruiting Cloud export (CSV or XLSX) to get started.
         </p>
       </div>
 
-      {/* File Info */}
-      <Card className="mb-6">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 bg-green/10 rounded-lg flex items-center justify-center">
+      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-8">
+        {result ? (
+          /* ── Success Summary ── */
+          <div className="text-center">
+            <div className="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-4">
               <svg
-                className="w-6 h-6 text-green"
+                className="w-8 h-8 text-green"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -105,131 +114,152 @@ export default function UploadPage() {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeWidth={2}
-                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                  d="M5 13l4 4L19 7"
                 />
               </svg>
             </div>
-            <div>
-              <p className="font-medium text-navy">{fileName}</p>
-              <p className="text-sm text-gray-500">
-                {parsedData.rows.length} candidates found
+
+            <h2 className="text-xl font-semibold text-navy mb-1">
+              Import Complete
+            </h2>
+            <p className="text-navy-500 text-sm mb-6">{fileName}</p>
+
+            <div className="grid grid-cols-2 gap-4 mb-6">
+              <div className="bg-navy-50 rounded-lg p-4">
+                <p className="text-2xl font-bold text-navy font-mono">
+                  {result.requisitionsCreated + result.requisitionsUpdated}
+                </p>
+                <p className="text-xs text-navy-500 mt-1">
+                  Requisitions ({result.requisitionsCreated} new, {result.requisitionsUpdated} updated)
+                </p>
+              </div>
+              <div className="bg-navy-50 rounded-lg p-4">
+                <p className="text-2xl font-bold text-navy font-mono">
+                  {result.candidatesCreated + result.candidatesUpdated}
+                </p>
+                <p className="text-xs text-navy-500 mt-1">
+                  Candidates ({result.candidatesCreated} new, {result.candidatesUpdated} updated)
+                </p>
+              </div>
+            </div>
+            {result.filteredOut > 0 && (
+              <p className="text-sm text-navy-500 mb-4">
+                {result.filteredOut} rows filtered out (active, merged, or filled reqs)
               </p>
+            )}
+
+            {result.warnings && result.warnings.length > 0 && (
+              <div className="bg-amber-50 text-amber-800 text-sm rounded-lg p-4 mb-6 text-left">
+                <p className="font-medium mb-1">
+                  {result.warnings.length} warning(s)
+                </p>
+                <ul className="list-disc list-inside text-xs space-y-0.5">
+                  {result.warnings.slice(0, 5).map((w, i) => (
+                    <li key={i}>{w}</li>
+                  ))}
+                  {result.warnings.length > 5 && (
+                    <li>...and {result.warnings.length - 5} more</li>
+                  )}
+                </ul>
+              </div>
+            )}
+
+            <div className="flex gap-3 justify-center">
+              <button
+                onClick={handleReset}
+                className="px-6 py-3 text-navy border-2 border-navy rounded-lg font-medium hover:bg-navy hover:text-white transition-colors"
+              >
+                Upload Another
+              </button>
+              <Link
+                href="/dashboard"
+                className="px-6 py-3 bg-brand text-white rounded-lg font-medium hover:bg-brand-600 transition-colors inline-flex items-center"
+              >
+                View Dashboard
+                <svg
+                  className="w-4 h-4 ml-2"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M13 7l5 5m0 0l-5 5m5-5H6"
+                  />
+                </svg>
+              </Link>
             </div>
           </div>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => router.push('/')}
-          >
-            Change file
-          </Button>
-        </div>
-      </Card>
+        ) : (
+          /* ── Drop Zone ── */
+          <div>
+            <div
+              onDragOver={handleDragOver}
+              onDragLeave={handleDragLeave}
+              onDrop={handleDrop}
+              className={`
+                relative border-2 border-dashed rounded-xl p-12
+                transition-colors cursor-pointer text-center
+                ${
+                  isDragOver
+                    ? 'border-brand bg-brand-50'
+                    : 'border-gray-200 hover:border-brand-300'
+                }
+                ${error ? 'border-red-300 bg-red-50' : ''}
+              `}
+            >
+              <input
+                type="file"
+                accept=".csv,.xlsx"
+                onChange={handleFileInput}
+                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                disabled={isUploading}
+              />
 
-      {/* Column Mapping */}
-      <Card className="mb-6">
-        <CardHeader
-          title="Column Mapping"
-          description="Match your file columns to the required fields"
-        />
+              {isUploading ? (
+                <>
+                  <div className="animate-spin w-12 h-12 border-4 border-brand border-t-transparent rounded-full mx-auto mb-4" />
+                  <p className="text-navy font-medium">Uploading {fileName}...</p>
+                  <p className="text-sm text-navy-500 mt-1">
+                    Parsing and importing candidates
+                  </p>
+                </>
+              ) : (
+                <>
+                  <svg
+                    className="w-12 h-12 text-navy-300 mx-auto mb-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={1.5}
+                      d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
+                    />
+                  </svg>
+                  <p className="text-navy">
+                    <span className="font-medium text-brand">
+                      Drag &amp; drop your file here
+                    </span>
+                  </p>
+                  <p className="text-sm text-navy-500 mt-1">
+                    or click to browse &middot; CSV or XLSX &middot; Oracle Recruiting Cloud export
+                  </p>
+                </>
+              )}
+            </div>
 
-        <div className="grid gap-6 md:grid-cols-2">
-          <Select
-            label="Candidate Name *"
-            options={columnOptions}
-            value={mapping.name || ''}
-            onChange={(e) => handleMappingChange('name', e.target.value)}
-            placeholder="Select column..."
-          />
-          <Select
-            label="Email Address *"
-            options={columnOptions}
-            value={mapping.email || ''}
-            onChange={(e) => handleMappingChange('email', e.target.value)}
-            placeholder="Select column..."
-          />
-          <Select
-            label="Position / Job Title *"
-            options={columnOptions}
-            value={mapping.position || ''}
-            onChange={(e) => handleMappingChange('position', e.target.value)}
-            placeholder="Select column..."
-          />
-          <Select
-            label="Status / Stage (optional)"
-            options={columnOptions}
-            value={mapping.status || ''}
-            onChange={(e) => handleMappingChange('status', e.target.value)}
-            placeholder="Select column..."
-          />
-          <Select
-            label="Application Date (optional)"
-            options={columnOptions}
-            value={mapping.appliedDate || ''}
-            onChange={(e) => handleMappingChange('appliedDate', e.target.value)}
-            placeholder="Select column..."
-          />
-        </div>
-
-        {errors.length > 0 && (
-          <div className="mt-4 p-4 bg-red-50 rounded-lg">
-            <p className="text-red-600 font-medium mb-2">Please fix the following:</p>
-            <ul className="list-disc list-inside text-red-600 text-sm">
-              {errors.map((error, i) => (
-                <li key={i}>{error}</li>
-              ))}
-            </ul>
+            {error && (
+              <div className="mt-4 bg-red-50 text-red-600 px-4 py-3 rounded-lg text-sm">
+                {error}
+              </div>
+            )}
           </div>
         )}
-      </Card>
-
-      {/* Preview */}
-      <Card className="mb-6">
-        <CardHeader
-          title="Preview"
-          description="First 5 rows of your data with current mapping"
-        />
-
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-gray-200">
-                <th className="text-left py-3 px-4 font-medium text-gray-500">Name</th>
-                <th className="text-left py-3 px-4 font-medium text-gray-500">Email</th>
-                <th className="text-left py-3 px-4 font-medium text-gray-500">Position</th>
-                <th className="text-left py-3 px-4 font-medium text-gray-500">Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {parsedData.rows.slice(0, 5).map((row, i) => (
-                <tr key={i} className="border-b border-gray-100">
-                  <td className="py-3 px-4 text-navy">
-                    {mapping.name ? row[mapping.name] || '-' : '-'}
-                  </td>
-                  <td className="py-3 px-4 text-gray-600">
-                    {mapping.email ? row[mapping.email] || '-' : '-'}
-                  </td>
-                  <td className="py-3 px-4 text-gray-600">
-                    {mapping.position ? row[mapping.position] || '-' : '-'}
-                  </td>
-                  <td className="py-3 px-4 text-gray-600">
-                    {mapping.status ? row[mapping.status] || '-' : '-'}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Card>
-
-      {/* Actions */}
-      <div className="flex justify-between items-center">
-        <Button variant="ghost" onClick={() => router.push('/')}>
-          Back
-        </Button>
-        <Button onClick={handleContinue}>
-          Continue to Review
-        </Button>
       </div>
     </div>
   )
