@@ -35,25 +35,25 @@ export function FeedbackCard({ request, onRespond }: FeedbackCardProps) {
       <div className="flex items-start justify-between mb-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <h3 className="font-semibold text-navy">{request.candidateName}</h3>
+            <h3 className="font-semibold text-navy dark:text-gray-100">{request.candidateName}</h3>
             <Badge variant={isResponded ? 'success' : 'warning'}>
               {isResponded ? 'Responded' : 'Pending'}
             </Badge>
           </div>
-          <p className="text-sm text-gray-500">{request.candidateEmail}</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">{request.candidateEmail}</p>
           {request.position && (
-            <p className="text-sm text-gray-400">{request.position}</p>
+            <p className="text-sm text-gray-400 dark:text-gray-500">{request.position}</p>
           )}
         </div>
-        <p className="text-xs text-gray-400">
+        <p className="text-xs text-gray-400 dark:text-gray-500">
           {new Date(request.createdAt).toLocaleDateString()}
         </p>
       </div>
 
       {/* Question */}
-      <div className="bg-gray-50 rounded-lg p-4 mb-4">
-        <p className="text-sm text-gray-500 mb-1">Question</p>
-        <p className="text-navy">
+      <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4 mb-4">
+        <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">Question</p>
+        <p className="text-navy dark:text-gray-100">
           {request.questionType === 'something_else' && request.questionText
             ? request.questionText
             : FEEDBACK_QUESTIONS[request.questionType]}
@@ -70,7 +70,7 @@ export function FeedbackCard({ request, onRespond }: FeedbackCardProps) {
             {isExpanded ? 'Hide context' : 'Show context'}
           </button>
           {isExpanded && (
-            <p className="text-sm text-gray-600 mt-2 bg-gray-50 rounded p-3">
+            <p className="text-sm text-gray-600 dark:text-gray-300 mt-2 bg-gray-50 dark:bg-gray-800 rounded p-3">
               {request.context}
             </p>
           )}
@@ -100,7 +100,7 @@ export function FeedbackCard({ request, onRespond }: FeedbackCardProps) {
       )}
 
       {isResponded && request.respondedAt && (
-        <p className="text-xs text-gray-400">
+        <p className="text-xs text-gray-400 dark:text-gray-500">
           Responded on {new Date(request.respondedAt).toLocaleDateString()}
         </p>
       )}

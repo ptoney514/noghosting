@@ -20,33 +20,33 @@ export function CandidateRow({
   const [showNote, setShowNote] = useState(false)
 
   return (
-    <div className="border-b border-gray-100 last:border-0">
+    <div className="border-b border-gray-100 dark:border-gray-800 last:border-0">
       <div className="flex items-center gap-4 py-4 px-4">
         <input
           type="checkbox"
           checked={selected}
           onChange={() => onToggleSelect(candidate.id)}
-          className="w-4 h-4 text-coral rounded border-gray-300 focus:ring-coral"
+          className="w-4 h-4 text-coral rounded border-gray-300 dark:border-gray-600 dark:bg-gray-900 focus:ring-coral"
         />
 
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-3">
-            <p className="font-medium text-navy truncate">{candidate.name}</p>
+            <p className="font-medium text-navy dark:text-gray-100 truncate">{candidate.name}</p>
             <StageBadge stage={candidate.stage} />
           </div>
-          <p className="text-sm text-gray-500 truncate">{candidate.email}</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400 truncate">{candidate.email}</p>
         </div>
 
         <div className="text-right">
           {candidate.daysWaiting !== undefined && (
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-gray-500 dark:text-gray-400">
               {candidate.daysWaiting === 0
                 ? 'Today'
                 : `${candidate.daysWaiting}d waiting`}
             </p>
           )}
           {candidate.status && (
-            <p className="text-xs text-gray-400 truncate max-w-[150px]">
+            <p className="text-xs text-gray-400 dark:text-gray-500 truncate max-w-[150px]">
               {candidate.status}
             </p>
           )}
@@ -79,7 +79,7 @@ export function CandidateRow({
             value={candidate.note || ''}
             onChange={(e) => onNoteChange(candidate.id, e.target.value)}
             placeholder="Add context for the AI (e.g., 'Very strong technical skills, would be great for future roles')"
-            className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-coral focus:border-transparent resize-none"
+            className="w-full px-3 py-2 text-sm border border-gray-200 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-coral focus:border-transparent resize-none"
             rows={2}
           />
         </div>

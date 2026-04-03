@@ -50,10 +50,10 @@ export default function DashboardPage() {
 
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6 mb-8">
         <div>
-          <h1 className="font-serif text-[28px] font-bold text-navy">
+          <h1 className="font-serif text-[28px] font-bold text-navy dark:text-gray-100">
             Requisitions
           </h1>
-          <p className="text-[14px] text-navy-500 mt-1">
+          <p className="text-[14px] text-navy-500 dark:text-gray-400 mt-1">
             Manage rejection emails for each open requisition
           </p>
         </div>
@@ -76,20 +76,20 @@ export default function DashboardPage() {
       )}
 
       {error && (
-        <div className="bg-red-50 border border-red-200 rounded-xl p-6 text-center">
-          <p className="text-red-700 text-sm">{error}</p>
+        <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-6 text-center">
+          <p className="text-red-700 dark:text-red-400 text-sm">{error}</p>
         </div>
       )}
 
       {!isLoading && !error && requisitions.length === 0 && (
-        <div className="bg-white border border-gray-100 rounded-xl shadow-sm p-12 text-center">
-          <div className="w-16 h-16 bg-brand-50 rounded-full flex items-center justify-center mx-auto mb-4">
+        <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-xl shadow-sm p-12 text-center">
+          <div className="w-16 h-16 bg-brand-50 dark:bg-brand-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
             <svg className="w-8 h-8 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
           </div>
-          <h3 className="font-semibold text-navy mb-1">No requisitions yet</h3>
-          <p className="text-sm text-navy-500">
+          <h3 className="font-semibold text-navy dark:text-gray-100 mb-1">No requisitions yet</h3>
+          <p className="text-sm text-navy-500 dark:text-gray-400">
             Upload a candidate CSV to get started.
           </p>
         </div>

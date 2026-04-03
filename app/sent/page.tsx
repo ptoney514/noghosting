@@ -75,8 +75,8 @@ export default function SentPage() {
     return (
       <div className="max-w-3xl mx-auto px-4 py-8">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-navy mb-2">Send Emails</h1>
-          <p className="text-gray-600">
+          <h1 className="text-3xl font-bold text-navy dark:text-gray-100 mb-2">Send Emails</h1>
+          <p className="text-gray-600 dark:text-gray-300">
             Choose how you&apos;d like to send {emails.length} rejection emails.
           </p>
         </div>
@@ -94,15 +94,15 @@ export default function SentPage() {
                 </svg>
               </div>
               <div className="flex-1">
-                <h3 className="font-semibold text-navy mb-1">
+                <h3 className="font-semibold text-navy dark:text-gray-100 mb-1">
                   Send via NoGhosting
                   <span className="ml-2 text-xs bg-green/10 text-green px-2 py-0.5 rounded">Recommended</span>
                 </h3>
-                <p className="text-sm text-gray-600 mb-2">
+                <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">
                   Emails sent from notifications@noghosting.org with your reply-to address.
                   Candidates can reply directly to you.
                 </p>
-                <ul className="text-xs text-gray-500 space-y-1">
+                <ul className="text-xs text-gray-500 dark:text-gray-400 space-y-1">
                   <li>• One-click send for all emails</li>
                   <li>• Professional delivery tracking</li>
                   <li>• Candidates reply to your email</li>
@@ -120,8 +120,8 @@ export default function SentPage() {
                 </svg>
               </div>
               <div className="flex-1">
-                <h3 className="font-semibold text-navy mb-1">Open in Your Email Client</h3>
-                <p className="text-sm text-gray-600 mb-2">
+                <h3 className="font-semibold text-navy dark:text-gray-100 mb-1">Open in Your Email Client</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">
                   Generate mailto links that open each email in your default email app.
                 </p>
                 <div className="mt-4 max-h-48 overflow-y-auto space-y-2">
@@ -136,7 +136,7 @@ export default function SentPage() {
                     </a>
                   ))}
                   {emails.length > 5 && (
-                    <p className="text-xs text-gray-400">
+                    <p className="text-xs text-gray-400 dark:text-gray-500">
                       + {emails.length - 5} more
                     </p>
                   )}
@@ -157,11 +157,11 @@ export default function SentPage() {
                 </svg>
               </div>
               <div className="flex-1">
-                <h3 className="font-semibold text-navy mb-1">Export for Mail Merge</h3>
-                <p className="text-sm text-gray-600 mb-2">
+                <h3 className="font-semibold text-navy dark:text-gray-100 mb-1">Export for Mail Merge</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">
                   Download a CSV file to use with your email client&apos;s mail merge feature.
                 </p>
-                <ul className="text-xs text-gray-500 space-y-1">
+                <ul className="text-xs text-gray-500 dark:text-gray-400 space-y-1">
                   <li>• Compatible with Gmail, Outlook, etc.</li>
                   <li>• Send from your own email address</li>
                   <li>• Full control over sending</li>
@@ -189,9 +189,9 @@ export default function SentPage() {
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
           </svg>
         </div>
-        <h1 className="text-2xl font-bold text-navy mb-4">Sending Emails...</h1>
+        <h1 className="text-2xl font-bold text-navy dark:text-gray-100 mb-4">Sending Emails...</h1>
         <ProgressBar value={sendProgress} max={100} />
-        <p className="text-gray-600 mt-4">
+        <p className="text-gray-600 dark:text-gray-300 mt-4">
           Please don&apos;t close this page while emails are being sent.
         </p>
       </div>
@@ -210,10 +210,10 @@ export default function SentPage() {
 
         {sendMethod === 'resend' ? (
           <>
-            <h1 className="text-2xl font-bold text-navy mb-2">
+            <h1 className="text-2xl font-bold text-navy dark:text-gray-100 mb-2">
               {failedCount === 0 ? 'All Emails Sent!' : 'Sending Complete'}
             </h1>
-            <p className="text-gray-600 mb-8">
+            <p className="text-gray-600 dark:text-gray-300 mb-8">
               {successCount} email{successCount !== 1 ? 's' : ''} sent successfully
               {failedCount > 0 && `, ${failedCount} failed`}.
             </p>
@@ -221,18 +221,18 @@ export default function SentPage() {
             <div className="grid grid-cols-2 gap-4 mb-8">
               <Card>
                 <p className="text-3xl font-bold text-green">{successCount}</p>
-                <p className="text-sm text-gray-500">Sent</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">Sent</p>
               </Card>
               <Card>
                 <p className="text-3xl font-bold text-red-500">{failedCount}</p>
-                <p className="text-sm text-gray-500">Failed</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">Failed</p>
               </Card>
             </div>
           </>
         ) : (
           <>
-            <h1 className="text-2xl font-bold text-navy mb-2">Export Complete!</h1>
-            <p className="text-gray-600 mb-8">
+            <h1 className="text-2xl font-bold text-navy dark:text-gray-100 mb-2">Export Complete!</h1>
+            <p className="text-gray-600 dark:text-gray-300 mb-8">
               Your CSV file has been downloaded. Use it with your email client&apos;s
               mail merge feature to send the emails.
             </p>

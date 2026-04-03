@@ -11,9 +11,9 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary: 'bg-coral text-white hover:bg-coral-600 focus:ring-coral',
-  secondary: 'bg-navy text-white hover:bg-navy-600 focus:ring-navy',
-  outline: 'border-2 border-navy text-navy hover:bg-navy hover:text-white focus:ring-navy',
-  ghost: 'text-navy hover:bg-gray-100 focus:ring-gray-200',
+  secondary: 'bg-navy text-white hover:bg-navy-600 focus:ring-navy dark:bg-gray-700 dark:hover:bg-gray-600',
+  outline: 'border-2 border-navy text-navy hover:bg-navy hover:text-white focus:ring-navy dark:border-gray-500 dark:text-gray-300 dark:hover:bg-gray-700',
+  ghost: 'text-navy hover:bg-gray-100 focus:ring-gray-200 dark:text-gray-300 dark:hover:bg-gray-800',
   danger: 'bg-red-500 text-white hover:bg-red-600 focus:ring-red-500',
 }
 
@@ -30,7 +30,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         className={`
           inline-flex items-center justify-center font-medium rounded-lg
-          transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2
+          transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-gray-900
           disabled:opacity-50 disabled:cursor-not-allowed
           ${variantStyles[variant]}
           ${sizeStyles[size]}

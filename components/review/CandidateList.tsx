@@ -27,7 +27,7 @@ export function CandidateList({
 
         return (
           <Card key={group.position} padding="none">
-            <div className="px-4 py-4 border-b border-gray-100">
+            <div className="px-4 py-4 border-b border-gray-100 dark:border-gray-800">
               <div className="flex items-center gap-4">
                 <input
                   type="checkbox"
@@ -36,11 +36,11 @@ export function CandidateList({
                     if (el) el.indeterminate = someSelected && !allSelected
                   }}
                   onChange={(e) => onToggleSelectAll(group.position, e.target.checked)}
-                  className="w-4 h-4 text-coral rounded border-gray-300 focus:ring-coral"
+                  className="w-4 h-4 text-coral rounded border-gray-300 dark:border-gray-600 dark:bg-gray-900 focus:ring-coral"
                 />
                 <div>
-                  <h3 className="font-semibold text-navy">{group.position}</h3>
-                  <p className="text-sm text-gray-500">
+                  <h3 className="font-semibold text-navy dark:text-gray-100">{group.position}</h3>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">
                     {group.candidates.length} candidate{group.candidates.length !== 1 ? 's' : ''}
                   </p>
                 </div>

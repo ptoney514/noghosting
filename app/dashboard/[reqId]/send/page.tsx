@@ -208,7 +208,7 @@ export default function SendPage() {
     return (
       <div className="max-w-4xl mx-auto px-4 py-8">
         <Card className="text-center py-12">
-          <p className="text-navy-500 mb-4">No candidates selected.</p>
+          <p className="text-navy-500 dark:text-gray-400 mb-4">No candidates selected.</p>
           <Link
             href={`/dashboard/${reqId}`}
             className="text-brand hover:text-brand-600 font-medium"
@@ -232,7 +232,7 @@ export default function SendPage() {
           ]}
         />
         <Card className="text-center py-12">
-          <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <div className="w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
             <svg
               className="w-8 h-8 text-green-600"
               fill="none"
@@ -247,16 +247,16 @@ export default function SendPage() {
               />
             </svg>
           </div>
-          <h2 className="text-2xl font-bold text-navy font-serif mb-2">
+          <h2 className="text-2xl font-bold text-navy dark:text-gray-100 font-serif mb-2">
             Emails Sent Successfully
           </h2>
-          <p className="text-navy-500 mb-1">
+          <p className="text-navy-500 dark:text-gray-400 mb-1">
             {sendResults?.sent || 0} email{(sendResults?.sent || 0) !== 1 ? 's' : ''} sent
             {sendResults?.failed
               ? `, ${sendResults.failed} failed`
               : ''}
           </p>
-          <p className="text-sm text-navy-400 mb-6">
+          <p className="text-sm text-navy-400 dark:text-gray-500 mb-6">
             Candidates will receive their messages shortly.
           </p>
           <Link
@@ -322,15 +322,15 @@ export default function SendPage() {
               />
             </svg>
           </div>
-          <p className="text-navy font-semibold mb-4">{label}</p>
+          <p className="text-navy dark:text-gray-100 font-semibold mb-4">{label}</p>
           <div className="max-w-xs mx-auto">
-            <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+            <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 overflow-hidden">
               <div
                 className="bg-brand h-full rounded-full transition-all duration-300"
                 style={{ width: `${progress}%` }}
               />
             </div>
-            <p className="text-sm text-navy-400 mt-2">{progress}%</p>
+            <p className="text-sm text-navy-400 dark:text-gray-500 mt-2">{progress}%</p>
           </div>
         </Card>
       </div>
@@ -348,18 +348,18 @@ export default function SendPage() {
         ]}
       />
 
-      <h1 className="text-2xl font-bold text-navy font-serif mb-6">
+      <h1 className="text-2xl font-bold text-navy dark:text-gray-100 font-serif mb-6">
         {step === 'preview' ? 'Review & Send Emails' : 'Email Settings'}
       </h1>
 
       {/* Errors */}
       {errors.length > 0 && (
-        <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
-          <p className="text-sm font-medium text-red-800 mb-1">
+        <div className="mb-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
+          <p className="text-sm font-medium text-red-800 dark:text-red-300 mb-1">
             {errors.length === 1 ? 'Error' : `${errors.length} Errors`}
           </p>
           {errors.map((err, i) => (
-            <p key={i} className="text-sm text-red-700">
+            <p key={i} className="text-sm text-red-700 dark:text-red-400">
               {err}
             </p>
           ))}
@@ -397,13 +397,13 @@ export default function SendPage() {
                     type="checkbox"
                     checked={includeFeedbackLink}
                     onChange={(e) => setIncludeFeedbackLink(e.target.checked)}
-                    className="w-4 h-4 text-brand border-gray-300 rounded focus:ring-brand"
+                    className="w-4 h-4 text-brand border-gray-300 dark:border-gray-600 rounded focus:ring-brand dark:bg-gray-800"
                   />
                   <div>
-                    <p className="text-sm font-medium text-navy">
+                    <p className="text-sm font-medium text-navy dark:text-gray-100">
                       Include feedback link
                     </p>
-                    <p className="text-xs text-navy-400">
+                    <p className="text-xs text-navy-400 dark:text-gray-500">
                       Let candidates request personalized feedback
                     </p>
                   </div>
@@ -414,13 +414,13 @@ export default function SendPage() {
                     type="checkbox"
                     checked={includeTalentPool}
                     onChange={(e) => setIncludeTalentPool(e.target.checked)}
-                    className="w-4 h-4 text-brand border-gray-300 rounded focus:ring-brand"
+                    className="w-4 h-4 text-brand border-gray-300 dark:border-gray-600 rounded focus:ring-brand dark:bg-gray-800"
                   />
                   <div>
-                    <p className="text-sm font-medium text-navy">
+                    <p className="text-sm font-medium text-navy dark:text-gray-100">
                       Include talent pool opt-in
                     </p>
-                    <p className="text-xs text-navy-400">
+                    <p className="text-xs text-navy-400 dark:text-gray-500">
                       Invite candidates to be considered for future roles
                     </p>
                   </div>
@@ -449,10 +449,10 @@ export default function SendPage() {
               {candidates.map((c) => (
                 <div
                   key={c.id}
-                  className="flex items-center justify-between p-3 bg-gray-50 rounded-lg"
+                  className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg"
                 >
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-navy truncate">
+                    <p className="text-sm font-medium text-navy dark:text-gray-100 truncate">
                       {c.fullName}
                     </p>
                     <p className="text-xs text-navy-400 truncate font-mono">
@@ -476,14 +476,14 @@ export default function SendPage() {
         <div className="space-y-6">
           {/* Top bar */}
           <div className="flex items-center justify-between">
-            <p className="text-sm text-navy-500">
+            <p className="text-sm text-navy-500 dark:text-gray-400">
               {approvedIds.size} of {generatedEmails.length} approved
             </p>
             <div className="flex gap-3">
               {!allApproved && (
                 <button
                   onClick={handleApproveAll}
-                  className="px-4 py-2 text-sm font-medium text-navy border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
+                  className="px-4 py-2 text-sm font-medium text-navy dark:text-gray-300 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
                 >
                   Approve All
                 </button>
@@ -519,11 +519,11 @@ export default function SendPage() {
 
           {/* Bottom send bar */}
           {generatedEmails.length > 3 && (
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-gray-100">
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-gray-100 dark:border-gray-800">
               {!allApproved && (
                 <button
                   onClick={handleApproveAll}
-                  className="px-4 py-2 text-sm font-medium text-navy border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
+                  className="px-4 py-2 text-sm font-medium text-navy dark:text-gray-300 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
                 >
                   Approve All
                 </button>

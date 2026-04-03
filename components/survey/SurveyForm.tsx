@@ -47,12 +47,12 @@ export function SurveyForm({ orgName, onSubmit }: SurveyFormProps) {
     <div className="space-y-8">
       {/* Question 1: Overall Experience */}
       <Card>
-        <h3 className="font-semibold text-navy mb-4">
+        <h3 className="font-semibold text-navy dark:text-gray-100 mb-4">
           1. How would you rate your overall experience as a candidate{orgName ? ` with ${orgName}` : ''}?
         </h3>
         <div className="flex items-center gap-4">
           <StarRating value={experienceRating} onChange={setExperienceRating} size="lg" />
-          <span className="text-sm text-gray-500">
+          <span className="text-sm text-gray-500 dark:text-gray-400">
             {experienceRating === 0 ? 'Select a rating' :
              experienceRating === 1 ? 'Poor' :
              experienceRating === 2 ? 'Fair' :
@@ -64,7 +64,7 @@ export function SurveyForm({ orgName, onSubmit }: SurveyFormProps) {
 
       {/* Question 2: Kept Informed */}
       <Card>
-        <h3 className="font-semibold text-navy mb-4">
+        <h3 className="font-semibold text-navy dark:text-gray-100 mb-4">
           2. Did you feel kept informed throughout the hiring process?
         </h3>
         <div className="flex flex-wrap gap-3">
@@ -78,8 +78,8 @@ export function SurveyForm({ orgName, onSubmit }: SurveyFormProps) {
               onClick={() => setInformedStatus(option.value)}
               className={`px-4 py-2 rounded-lg border-2 transition-all text-sm ${
                 informedStatus === option.value
-                  ? 'border-coral bg-coral/5 text-coral'
-                  : 'border-gray-200 hover:border-gray-300'
+                  ? 'border-coral bg-coral/5 dark:bg-coral/10 text-coral'
+                  : 'border-gray-200 dark:border-gray-700 hover:border-gray-300'
               }`}
             >
               {option.label}
@@ -90,12 +90,12 @@ export function SurveyForm({ orgName, onSubmit }: SurveyFormProps) {
 
       {/* Question 3: Communication Rating */}
       <Card>
-        <h3 className="font-semibold text-navy mb-4">
+        <h3 className="font-semibold text-navy dark:text-gray-100 mb-4">
           3. How would you rate the communication you received?
         </h3>
         <div className="flex items-center gap-4">
           <StarRating value={communicationRating} onChange={setCommunicationRating} size="lg" />
-          <span className="text-sm text-gray-500">
+          <span className="text-sm text-gray-500 dark:text-gray-400">
             {communicationRating === 0 ? 'Select a rating' :
              communicationRating === 1 ? 'Poor' :
              communicationRating === 2 ? 'Fair' :
@@ -107,7 +107,7 @@ export function SurveyForm({ orgName, onSubmit }: SurveyFormProps) {
 
       {/* Question 4: Comments */}
       <Card>
-        <h3 className="font-semibold text-navy mb-4">
+        <h3 className="font-semibold text-navy dark:text-gray-100 mb-4">
           4. Any additional feedback? (Optional)
         </h3>
         <Textarea
@@ -116,7 +116,7 @@ export function SurveyForm({ orgName, onSubmit }: SurveyFormProps) {
           placeholder="Share your thoughts on how the hiring process could be improved..."
           rows={4}
         />
-        <p className="text-xs text-gray-400 mt-2">
+        <p className="text-xs text-gray-400 dark:text-gray-500 mt-2">
           Your feedback is completely anonymous. We don&apos;t track who you are.
         </p>
       </Card>

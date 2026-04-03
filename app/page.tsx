@@ -46,16 +46,16 @@ export default function HomePage() {
   }
 
   return (
-    <div className="min-h-[calc(100vh-73px)] bg-gradient-to-b from-gray-50 to-white">
+    <div className="min-h-[calc(100vh-73px)] bg-gradient-to-b from-gray-50 to-white dark:from-gray-950 dark:to-gray-900">
       <div className="max-w-4xl mx-auto px-4 py-16">
         {/* Hero Section */}
         <div className="text-center mb-12">
-          <h1 className="font-serif text-4xl md:text-5xl font-bold text-navy mb-4 tracking-tight leading-tight">
+          <h1 className="font-serif text-4xl md:text-5xl font-bold text-navy dark:text-gray-100 mb-4 tracking-tight leading-tight">
             End the Silence.
             <br />
             <span className="text-coral">Start the Closure.</span>
           </h1>
-          <p className="text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-lg text-gray-500 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
             Every rejected candidate deserves a response. Upload your candidate list,
             and we&apos;ll help you send thoughtful, personalized rejection emails in minutes.
           </p>
@@ -64,10 +64,10 @@ export default function HomePage() {
         {/* Upload Card */}
         <Card className="max-w-2xl mx-auto mb-12">
           <div className="text-center mb-6">
-            <h2 className="font-serif text-2xl font-bold text-navy mb-2 tracking-tight">
+            <h2 className="font-serif text-2xl font-bold text-navy dark:text-gray-100 mb-2 tracking-tight">
               Upload Your Candidate List
             </h2>
-            <p className="text-gray-500">
+            <p className="text-gray-500 dark:text-gray-400">
               Export from your ATS and drop the CSV or Excel file below
             </p>
           </div>
@@ -112,7 +112,7 @@ export default function HomePage() {
 
         {/* How It Works */}
         <div className="mt-16 text-center">
-          <h2 className="font-serif text-2xl font-bold text-navy mb-8 tracking-tight">How It Works</h2>
+          <h2 className="font-serif text-2xl font-bold text-navy dark:text-gray-100 mb-8 tracking-tight">How It Works</h2>
           <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8">
             <Step number={1} title="Upload" description="Drop your ATS export" />
             <Arrow />
@@ -140,8 +140,8 @@ function FeatureCard({
   return (
     <Card className="text-center">
       <div className="flex justify-center mb-4">{icon}</div>
-      <h3 className="font-serif font-bold text-navy mb-2">{title}</h3>
-      <p className="text-sm text-gray-500 leading-relaxed">{description}</p>
+      <h3 className="font-serif font-bold text-navy dark:text-gray-100 mb-2">{title}</h3>
+      <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{description}</p>
     </Card>
   )
 }
@@ -160,8 +160,8 @@ function Step({
       <div className="w-12 h-12 rounded-full bg-coral text-white flex items-center justify-center text-xl font-bold mb-2">
         {number}
       </div>
-      <h4 className="font-serif font-bold text-navy">{title}</h4>
-      <p className="text-sm text-gray-500">{description}</p>
+      <h4 className="font-serif font-bold text-navy dark:text-gray-100">{title}</h4>
+      <p className="text-sm text-gray-500 dark:text-gray-400">{description}</p>
     </div>
   )
 }
@@ -169,7 +169,7 @@ function Step({
 function Arrow() {
   return (
     <svg
-      className="w-8 h-8 text-gray-300 hidden md:block"
+      className="w-8 h-8 text-gray-300 dark:text-gray-600 hidden md:block"
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"

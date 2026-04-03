@@ -20,11 +20,11 @@ export function StatCard({
 }: StatCardProps) {
   return (
     <Card>
-      <p className="text-sm text-gray-500 mb-2">{title}</p>
+      <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">{title}</p>
       {type === 'rating' ? (
         <div className="flex items-center gap-2">
           <StarRating value={Number(value)} readonly size="md" />
-          <span className="text-2xl font-bold text-navy">{value}</span>
+          <span className="text-2xl font-bold text-navy dark:text-gray-100">{value}</span>
         </div>
       ) : (
         <p className="text-3xl font-bold text-navy">
@@ -32,7 +32,7 @@ export function StatCard({
         </p>
       )}
       {subtitle && (
-        <p className="text-xs text-gray-400 mt-1">{subtitle}</p>
+        <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">{subtitle}</p>
       )}
       {trend && trendValue && (
         <div className="flex items-center gap-1 mt-2">

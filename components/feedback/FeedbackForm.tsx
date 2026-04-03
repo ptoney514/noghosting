@@ -42,7 +42,7 @@ export function FeedbackForm({ orgName, position, onSubmit }: FeedbackFormProps)
     <div className="space-y-6">
       {orgName && (
         <div className="text-center mb-8">
-          <p className="text-gray-600">
+          <p className="text-gray-600 dark:text-gray-300">
             Thank you for your interest in {position ? `the ${position} role at ` : ''}{orgName}.
             If you have any questions, please select one below and we&apos;ll do our best to respond within 5 business days.
           </p>
@@ -55,15 +55,15 @@ export function FeedbackForm({ orgName, position, onSubmit }: FeedbackFormProps)
             key={type}
             className={`cursor-pointer transition-all ${
               selectedType === type
-                ? 'ring-2 ring-coral bg-coral/5'
-                : 'hover:bg-gray-50'
+                ? 'ring-2 ring-coral bg-coral/5 dark:bg-coral/10'
+                : 'hover:bg-gray-50 dark:hover:bg-gray-800'
             }`}
             onClick={() => setSelectedType(type)}
           >
             <div className="flex items-start gap-3">
               <span className="text-2xl">{icon}</span>
               <div>
-                <p className="font-medium text-navy">
+                <p className="font-medium text-navy dark:text-gray-100">
                   {FEEDBACK_QUESTIONS[type]}
                 </p>
               </div>

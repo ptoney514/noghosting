@@ -16,15 +16,15 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
         const isLast = i === items.length - 1
         return (
           <span key={i} className="flex items-center gap-1.5">
-            {i > 0 && <span className="text-navy-400">›</span>}
+            {i > 0 && <span className="text-navy-400 dark:text-gray-500">›</span>}
             {isLast || !item.href ? (
-              <span className={isLast ? 'font-bold text-navy' : 'text-navy-500'}>
+              <span className={isLast ? 'font-bold text-navy dark:text-gray-100' : 'text-navy-500 dark:text-gray-400'}>
                 {item.label}
               </span>
             ) : (
               <Link
                 href={item.href}
-                className="text-navy-500 hover:text-navy transition-colors"
+                className="text-navy-500 dark:text-gray-400 hover:text-navy dark:hover:text-gray-100 transition-colors"
               >
                 {item.label}
               </Link>

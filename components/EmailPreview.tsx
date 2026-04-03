@@ -35,24 +35,24 @@ export function EmailPreview({
 
   return (
     <div
-      className={`bg-white rounded-xl border transition-colors ${
-        approved ? 'border-green-300 bg-green-50/30' : 'border-gray-200'
+      className={`bg-white dark:bg-gray-900 rounded-xl border transition-colors ${
+        approved ? 'border-green-300 dark:border-green-800 bg-green-50/30 dark:bg-green-900/10' : 'border-gray-200 dark:border-gray-700'
       }`}
     >
       {/* Email header */}
-      <div className="px-5 py-4 border-b border-gray-100">
+      <div className="px-5 py-4 border-b border-gray-100 dark:border-gray-800">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-full bg-brand-100 flex items-center justify-center">
-              <span className="text-brand-700 text-xs font-bold font-mono">
+            <div className="w-8 h-8 rounded-full bg-brand-100 dark:bg-brand-900/30 flex items-center justify-center">
+              <span className="text-brand-700 dark:text-brand-400 text-xs font-bold font-mono">
                 NG
               </span>
             </div>
             <div>
-              <p className="text-sm font-semibold text-navy font-sans">
+              <p className="text-sm font-semibold text-navy dark:text-gray-100 font-sans">
                 NoGhosting
               </p>
-              <p className="text-xs text-navy-500 font-mono">
+              <p className="text-xs text-navy-500 dark:text-gray-400 font-mono">
                 notifications@noghosting.org
               </p>
             </div>
@@ -79,20 +79,20 @@ export function EmailPreview({
 
         <div className="space-y-1.5 text-sm">
           <div className="flex gap-2">
-            <span className="text-navy-400 w-10 shrink-0">To:</span>
-            <span className="text-navy font-medium">{candidate.email}</span>
+            <span className="text-navy-400 dark:text-gray-500 w-10 shrink-0">To:</span>
+            <span className="text-navy dark:text-gray-100 font-medium">{candidate.email}</span>
           </div>
           <div className="flex gap-2">
-            <span className="text-navy-400 w-10 shrink-0">Subj:</span>
+            <span className="text-navy-400 dark:text-gray-500 w-10 shrink-0">Subj:</span>
             {editing ? (
               <input
                 type="text"
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                className="flex-1 px-2 py-0.5 border border-gray-200 rounded text-navy font-medium focus:outline-none focus:ring-1 focus:ring-brand"
+                className="flex-1 px-2 py-0.5 border border-gray-200 dark:border-gray-700 rounded text-navy dark:text-gray-100 dark:bg-gray-800 font-medium focus:outline-none focus:ring-1 focus:ring-brand"
               />
             ) : (
-              <span className="text-navy font-medium">{subject}</span>
+              <span className="text-navy dark:text-gray-100 font-medium">{subject}</span>
             )}
           </div>
         </div>
@@ -105,10 +105,10 @@ export function EmailPreview({
             value={body}
             onChange={(e) => setBody(e.target.value)}
             rows={12}
-            className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm text-navy-800 font-sans leading-relaxed focus:outline-none focus:ring-1 focus:ring-brand resize-y"
+            className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-sm text-navy-800 dark:text-gray-200 dark:bg-gray-800 font-sans leading-relaxed focus:outline-none focus:ring-1 focus:ring-brand resize-y"
           />
         ) : (
-          <div className="text-sm text-navy-800 font-sans leading-relaxed whitespace-pre-wrap">
+          <div className="text-sm text-navy-800 dark:text-gray-200 font-sans leading-relaxed whitespace-pre-wrap">
             {body}
           </div>
         )}
@@ -116,10 +116,10 @@ export function EmailPreview({
 
       {/* Footer with placeholders */}
       {(email.includeFeedbackLink || email.includeTalentPool) && (
-        <div className="px-5 py-3 border-t border-gray-100 bg-gray-50/50 rounded-b-xl">
+        <div className="px-5 py-3 border-t border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/50 rounded-b-xl">
           <div className="flex flex-wrap gap-3">
             {email.includeFeedbackLink && (
-              <span className="inline-flex items-center gap-1 text-xs text-navy-500 bg-white border border-gray-200 px-2 py-1 rounded">
+              <span className="inline-flex items-center gap-1 text-xs text-navy-500 dark:text-gray-400 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-2 py-1 rounded">
                 <svg
                   className="w-3 h-3"
                   fill="none"
@@ -137,7 +137,7 @@ export function EmailPreview({
               </span>
             )}
             {email.includeTalentPool && (
-              <span className="inline-flex items-center gap-1 text-xs text-navy-500 bg-white border border-gray-200 px-2 py-1 rounded">
+              <span className="inline-flex items-center gap-1 text-xs text-navy-500 dark:text-gray-400 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-2 py-1 rounded">
                 <svg
                   className="w-3 h-3"
                   fill="none"
@@ -159,7 +159,7 @@ export function EmailPreview({
       )}
 
       {/* Actions */}
-      <div className="px-5 py-3 border-t border-gray-100 flex items-center justify-between">
+      <div className="px-5 py-3 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between">
         <div>
           {editing ? (
             <div className="flex gap-2">
@@ -180,7 +180,7 @@ export function EmailPreview({
             <button
               onClick={() => setEditing(true)}
               disabled={approved}
-              className="px-3 py-1.5 text-sm font-medium text-navy-500 hover:text-navy disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              className="px-3 py-1.5 text-sm font-medium text-navy-500 dark:text-gray-400 hover:text-navy dark:hover:text-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             >
               Edit
             </button>
@@ -189,7 +189,7 @@ export function EmailPreview({
         {!approved && !editing && (
           <button
             onClick={() => onApprove(email.id)}
-            className="px-4 py-1.5 text-sm font-medium text-green-700 bg-green-50 border border-green-200 rounded-lg hover:bg-green-100 transition-colors"
+            className="px-4 py-1.5 text-sm font-medium text-green-700 dark:text-green-400 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg hover:bg-green-100 dark:hover:bg-green-900/30 transition-colors"
           >
             Approve
           </button>

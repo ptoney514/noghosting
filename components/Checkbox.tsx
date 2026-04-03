@@ -18,7 +18,7 @@ export function Checkbox({ checked, onChange, disabled = false, className = '' }
         transition-colors shrink-0
         ${checked
           ? 'bg-brand border-brand text-white'
-          : 'bg-white border-gray-300 hover:border-brand-400'
+          : 'bg-white dark:bg-gray-900 border-gray-300 dark:border-gray-600 hover:border-brand-400'
         }
         ${disabled ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer'}
         ${className}

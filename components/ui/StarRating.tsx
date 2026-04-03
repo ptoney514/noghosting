@@ -51,7 +51,7 @@ export function StarRating({
           <svg
             className={`
               ${sizeStyles[size]}
-              ${star <= displayValue ? 'text-amber fill-amber' : 'text-gray-300'}
+              ${star <= displayValue ? 'text-amber fill-amber' : 'text-gray-300 dark:text-gray-600'}
             `}
             viewBox="0 0 24 24"
             fill="currentColor"

@@ -55,8 +55,8 @@ export default function SurveyDashboardPage() {
     <div className="max-w-5xl mx-auto px-4 py-8">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-navy mb-2">Survey Results</h1>
-          <p className="text-gray-600">
+          <h1 className="text-3xl font-bold text-navy dark:text-gray-100 mb-2">Survey Results</h1>
+          <p className="text-gray-600 dark:text-gray-300">
             Anonymous feedback from candidates about your hiring process
           </p>
         </div>
@@ -67,18 +67,18 @@ export default function SurveyDashboardPage() {
 
       {!hasEnoughData ? (
         <Card className="text-center py-12">
-          <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <div className="w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center mx-auto mb-4">
             <svg className="w-8 h-8 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
             </svg>
           </div>
-          <h3 className="font-semibold text-navy mb-2">Not Enough Data Yet</h3>
-          <p className="text-sm text-gray-500 mb-4">
+          <h3 className="font-semibold text-navy dark:text-gray-100 mb-2">Not Enough Data Yet</h3>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
             Survey results will appear once you have at least 5 responses.
             <br />
             Currently: {data?.totalResponses || 0} response{(data?.totalResponses || 0) !== 1 ? 's' : ''}
           </p>
-          <p className="text-xs text-gray-400">
+          <p className="text-xs text-gray-400 dark:text-gray-500">
             This threshold helps protect candidate anonymity.
           </p>
         </Card>
@@ -124,10 +124,10 @@ export default function SurveyDashboardPage() {
                 return (
                   <div key={item.key}>
                     <div className="flex justify-between text-sm mb-1">
-                      <span className="text-gray-600">{item.label}</span>
+                      <span className="text-gray-600 dark:text-gray-300">{item.label}</span>
                       <span className="font-medium">{percentage}%</span>
                     </div>
-                    <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
+                    <div className="h-3 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
                       <div
                         className={`h-full ${item.color} rounded-full transition-all`}
                         style={{ width: `${percentage}%` }}
@@ -150,7 +150,7 @@ export default function SurveyDashboardPage() {
                 {data.recentComments.map((comment, index) => (
                   <div
                     key={index}
-                    className="bg-gray-50 rounded-lg p-4 text-sm text-gray-700"
+                    className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4 text-sm text-gray-700 dark:text-gray-300"
                   >
                     &ldquo;{comment}&rdquo;
                   </div>
