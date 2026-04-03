@@ -1,0 +1,50 @@
+[     700ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/dashboard:0
+[     996ms] Error: Cannot find the middleware module
+    at DevServer.runMiddleware (file:///Users/pernelltoney/Projects/noghosting/node_modules/next/dist/server/next-server.js:1058:19)
+    at async DevServer.runMiddleware (file:///Users/pernelltoney/Projects/noghosting/node_modules/next/dist/server/dev/next-dev-server.js:268:28)
+    at async NextNodeServer.handleCatchallMiddlewareRequest (file:///Users/pernelltoney/Projects/noghosting/node_modules/next/dist/server/next-server.js:322:26)
+    at async DevServer.handleRequestImpl (file:///Users/pernelltoney/Projects/noghosting/node_modules/next/dist/server/base-server.js:823:28)
+    at async (file:///Users/pernelltoney/Projects/noghosting/node_modules/next/dist/server/dev/next-dev-server.js:339:20)
+    at async Span.traceAsyncFn (file:///Users/pernelltoney/Projects/noghosting/node_modules/next/dist/trace/trace.js:154:20)
+    at async DevServer.handleRequest (file:///Users/pernelltoney/Projects/noghosting/node_modules/next/dist/server/dev/next-dev-server.js:336:24)
+    at async handleRoute (file:///Users/pernelltoney/Projects/noghosting/node_modules/next/dist/server/lib/router-utils/resolve-routes.js:313:33)
+    at async resolveRoutes (file:///Users/pernelltoney/Projects/noghosting/node_modules/next/dist/server/lib/router-utils/resolve-routes.js:530:28)
+    at async handleRequest (file:///Users/pernelltoney/Projects/noghosting/node_modules/next/dist/server/lib/router-server.js:210:96)
+    at async requestHandlerImpl (file:///Users/pernelltoney/Projects/noghosting/node_modules/next/dist/server/lib/router-server.js:374:13)
+    at async Server.requestListener (file:///Users/pernelltoney/Projects/noghosting/node_modules/next/dist/server/lib/start-server.js:141:13)
+[     998ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/favicon.ico:0
+[    1514ms] [WARNING] [Fast Refresh] performing full reload because your application had an unrecoverable error @ webpack-internal:///./node_modules/next/dist/client/components/react-dev-overlay/pages/hot-reloader-client.js:349
+[    1541ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/dashboard:0
+[    1662ms] Error: Cannot find the middleware module
+    at DevServer.runMiddleware (file:///Users/pernelltoney/Projects/noghosting/node_modules/next/dist/server/next-server.js:1058:19)
+    at async DevServer.runMiddleware (file:///Users/pernelltoney/Projects/noghosting/node_modules/next/dist/server/dev/next-dev-server.js:268:28)
+    at async NextNodeServer.handleCatchallMiddlewareRequest (file:///Users/pernelltoney/Projects/noghosting/node_modules/next/dist/server/next-server.js:322:26)
+    at async DevServer.handleRequestImpl (file:///Users/pernelltoney/Projects/noghosting/node_modules/next/dist/server/base-server.js:823:28)
+    at async (file:///Users/pernelltoney/Projects/noghosting/node_modules/next/dist/server/dev/next-dev-server.js:339:20)
+    at async Span.traceAsyncFn (file:///Users/pernelltoney/Projects/noghosting/node_modules/next/dist/trace/trace.js:154:20)
+    at async DevServer.handleRequest (file:///Users/pernelltoney/Projects/noghosting/node_modules/next/dist/server/dev/next-dev-server.js:336:24)
+    at async handleRoute (file:///Users/pernelltoney/Projects/noghosting/node_modules/next/dist/server/lib/router-utils/resolve-routes.js:313:33)
+    at async resolveRoutes (file:///Users/pernelltoney/Projects/noghosting/node_modules/next/dist/server/lib/router-utils/resolve-routes.js:530:28)
+    at async handleRequest (file:///Users/pernelltoney/Projects/noghosting/node_modules/next/dist/server/lib/router-server.js:210:96)
+    at async requestHandlerImpl (file:///Users/pernelltoney/Projects/noghosting/node_modules/next/dist/server/lib/router-server.js:374:13)
+    at async Server.requestListener (file:///Users/pernelltoney/Projects/noghosting/node_modules/next/dist/server/lib/start-server.js:141:13)
+[    7326ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///./node_modules/next/dist/client/components/react-dev-overlay/pages/websocket.js:63
+[    8328ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///./node_modules/next/dist/client/components/react-dev-overlay/pages/websocket.js:63
+[    9330ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///./node_modules/next/dist/client/components/react-dev-overlay/pages/websocket.js:63
+[   10333ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///./node_modules/next/dist/client/components/react-dev-overlay/pages/websocket.js:63
+[   11335ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///./node_modules/next/dist/client/components/react-dev-overlay/pages/websocket.js:63
+[   16337ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///./node_modules/next/dist/client/components/react-dev-overlay/pages/websocket.js:63
+[   21340ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///./node_modules/next/dist/client/components/react-dev-overlay/pages/websocket.js:63
+[   26343ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///./node_modules/next/dist/client/components/react-dev-overlay/pages/websocket.js:63
+[   31346ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///./node_modules/next/dist/client/components/react-dev-overlay/pages/websocket.js:63
+[   36351ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///./node_modules/next/dist/client/components/react-dev-overlay/pages/websocket.js:63
+[   41354ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///./node_modules/next/dist/client/components/react-dev-overlay/pages/websocket.js:63
+[   46356ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///./node_modules/next/dist/client/components/react-dev-overlay/pages/websocket.js:63
+[   51361ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///./node_modules/next/dist/client/components/react-dev-overlay/pages/websocket.js:63
+[   56364ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///./node_modules/next/dist/client/components/react-dev-overlay/pages/websocket.js:63
+[   61367ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///./node_modules/next/dist/client/components/react-dev-overlay/pages/websocket.js:63
+[   66374ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///./node_modules/next/dist/client/components/react-dev-overlay/pages/websocket.js:63
+[   71395ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/_next/static/webpack/3aaba550b4971d0a.webpack.hot-update.json:0
+[   71396ms] [WARNING] [Fast Refresh] performing full reload because your application had an unrecoverable error @ webpack-internal:///./node_modules/next/dist/client/components/react-dev-overlay/pages/hot-reloader-client.js:349
+[   71538ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/_next/static/webpack/3aaba550b4971d0a.webpack.hot-update.json:0
+[   71538ms] [WARNING] [Fast Refresh] performing full reload because your application had an unrecoverable error @ webpack-internal:///./node_modules/next/dist/client/components/react-dev-overlay/pages/hot-reloader-client.js:349
