@@ -51,12 +51,12 @@ export default function HomePage() {
         {/* Hero Section */}
         <div className="text-center mb-12">
           <h1 className="font-serif text-4xl md:text-5xl font-bold text-navy mb-4 tracking-tight leading-tight">
-            End the Silence.
+            End the Silence!
             <br />
             <span className="text-coral">Start the Closure.</span>
           </h1>
           <p className="text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
-            Every rejected candidate deserves a response. Upload your candidate list,
+            Every rejected candidate deserves a response! Upload your candidate list,
             and we&apos;ll help you send thoughtful, personalized rejection emails in minutes.
           </p>
         </div>
