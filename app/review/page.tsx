@@ -165,8 +165,8 @@ export default function ReviewPage() {
   return (
     <div className="max-w-5xl mx-auto px-4 py-8">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-navy mb-2">Review Candidates</h1>
-        <p className="text-gray-600">
+        <h1 className="text-3xl font-bold text-navy dark:text-gray-100 mb-2">Review Candidates</h1>
+        <p className="text-gray-600 dark:text-gray-300">
           Select the candidates you want to notify. Add notes to help AI personalize the message.
         </p>
       </div>
@@ -175,10 +175,10 @@ export default function ReviewPage() {
       <Card className="mb-6 sticky top-[73px] z-40 shadow-md">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="font-medium text-navy">
+            <span className="font-medium text-navy dark:text-gray-100">
               {selectedIds.size} of {candidates.length} selected
             </span>
-            <div className="h-6 w-px bg-gray-200" />
+            <div className="h-6 w-px bg-gray-200 dark:bg-gray-700" />
             {Object.entries(stageCounts).map(([stage, count]) => {
               if (count === 0) return null
               return (
@@ -225,7 +225,7 @@ export default function ReviewPage() {
         />
       ) : (
         <Card className="text-center py-12">
-          <p className="text-gray-500">No candidates found with valid email addresses.</p>
+          <p className="text-gray-500 dark:text-gray-400">No candidates found with valid email addresses.</p>
           <Button variant="ghost" className="mt-4" onClick={() => router.push('/')}>
             Upload a different file
           </Button>

@@ -62,9 +62,9 @@ export function EmailSettingsForm({ settings, onChange }: EmailSettingsFormProps
             type="checkbox"
             checked={settings.includeFeedbackLink}
             onChange={(e) => handleChange('includeFeedbackLink', e.target.checked)}
-            className="w-4 h-4 text-coral rounded border-gray-300 focus:ring-coral"
+            className="w-4 h-4 text-coral rounded border-gray-300 dark:border-gray-600 dark:bg-gray-900 focus:ring-coral"
           />
-          <span className="text-sm text-gray-700">
+          <span className="text-sm text-gray-700 dark:text-gray-300">
             Include feedback request link (let candidates ask questions)
           </span>
         </label>
@@ -73,9 +73,9 @@ export function EmailSettingsForm({ settings, onChange }: EmailSettingsFormProps
             type="checkbox"
             checked={settings.includeSurveyLink}
             onChange={(e) => handleChange('includeSurveyLink', e.target.checked)}
-            className="w-4 h-4 text-coral rounded border-gray-300 focus:ring-coral"
+            className="w-4 h-4 text-coral rounded border-gray-300 dark:border-gray-600 dark:bg-gray-900 focus:ring-coral"
           />
-          <span className="text-sm text-gray-700">
+          <span className="text-sm text-gray-700 dark:text-gray-300">
             Include anonymous survey link (gather hiring process feedback)
           </span>
         </label>

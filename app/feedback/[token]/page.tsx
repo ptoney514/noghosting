@@ -86,13 +86,13 @@ export default function FeedbackPage() {
   if (error) {
     return (
       <div className="max-w-xl mx-auto px-4 py-16 text-center">
-        <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
+        <div className="w-16 h-16 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center mx-auto mb-6">
           <svg className="w-8 h-8 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
           </svg>
         </div>
-        <h1 className="text-2xl font-bold text-navy mb-2">Link Not Valid</h1>
-        <p className="text-gray-600 mb-8">{error}</p>
+        <h1 className="text-2xl font-bold text-navy dark:text-gray-100 mb-2">Link Not Valid</h1>
+        <p className="text-gray-600 dark:text-gray-300 mb-8">{error}</p>
         <Button variant="ghost" onClick={() => router.push('/')}>
           Return Home
         </Button>
@@ -108,17 +108,17 @@ export default function FeedbackPage() {
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h1 className="text-2xl font-bold text-navy mb-2">Request Submitted!</h1>
-        <p className="text-gray-600 mb-4">
+        <h1 className="text-2xl font-bold text-navy dark:text-gray-100 mb-2">Request Submitted!</h1>
+        <p className="text-gray-600 dark:text-gray-300 mb-4">
           Thank you for reaching out. The recruiting team at {feedbackData?.orgName} will
           aim to respond within 5 business days.
         </p>
-        <p className="text-sm text-gray-500 mb-8">
+        <p className="text-sm text-gray-500 dark:text-gray-400 mb-8">
           You&apos;ll receive their response at the email address on your application.
         </p>
 
-        <Card className="bg-coral/5 border-coral/20 mb-6">
-          <p className="text-sm text-gray-700 mb-3">
+        <Card className="bg-coral/5 dark:bg-coral/10 border-coral/20 mb-6">
+          <p className="text-sm text-gray-700 dark:text-gray-300 mb-3">
             Would you like to share anonymous feedback about your interview experience?
             This helps companies improve their hiring process.
           </p>
@@ -141,9 +141,9 @@ export default function FeedbackPage() {
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
       <div className="text-center mb-8">
-        <h1 className="text-3xl font-bold text-navy mb-2">Request Feedback</h1>
+        <h1 className="text-3xl font-bold text-navy dark:text-gray-100 mb-2">Request Feedback</h1>
         {feedbackData?.candidateName && (
-          <p className="text-gray-500">Hi {feedbackData.candidateName.split(' ')[0]}!</p>
+          <p className="text-gray-500 dark:text-gray-400">Hi {feedbackData.candidateName.split(' ')[0]}!</p>
         )}
       </div>
 

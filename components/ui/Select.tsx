@@ -17,7 +17,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
     return (
       <div className="w-full">
         {label && (
-          <label className="block text-sm font-medium text-navy mb-2">
+          <label className="block text-sm font-medium text-navy dark:text-gray-200 mb-2">
             {label}
           </label>
         )}
@@ -25,11 +25,11 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           ref={ref}
           className={`
             w-full px-4 py-3 border rounded-lg
-            transition-all appearance-none bg-white
+            transition-all appearance-none bg-white dark:bg-gray-900 dark:text-gray-100
             focus:outline-none focus:ring-2 focus:border-transparent
             ${error
               ? 'border-red-300 focus:ring-red-500'
-              : 'border-gray-200 focus:ring-coral'
+              : 'border-gray-200 dark:border-gray-700 focus:ring-coral'
             }
             ${className}
           `}

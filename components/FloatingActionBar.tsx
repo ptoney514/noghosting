@@ -33,7 +33,7 @@ export function FloatingActionBar({
         </Link>
         <button
           onClick={onClear}
-          className="text-navy-300 hover:text-white text-sm transition-colors"
+          className="text-navy-300 dark:text-gray-500 hover:text-white text-sm transition-colors"
         >
           Clear
         </button>

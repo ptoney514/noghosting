@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { DM_Sans, DM_Mono, Source_Serif_4 } from 'next/font/google'
 import './globals.css'
 import { Header } from '@/components/Header'
+import { ThemeProvider } from '@/components/ThemeProvider'
 
 const dmSans = DM_Sans({
   subsets: ['latin'],
@@ -36,10 +37,13 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${dmSans.variable} ${dmMono.variable} ${sourceSerif.variable}`}
+      suppressHydrationWarning
     >
       <body className={dmSans.className}>
-        <Header />
-        <main className="min-h-screen">{children}</main>
+        <ThemeProvider>
+          <Header />
+          <main className="min-h-screen">{children}</main>
+        </ThemeProvider>
       </body>
     </html>
   )

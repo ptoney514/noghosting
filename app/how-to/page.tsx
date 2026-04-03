@@ -10,21 +10,21 @@ export default function HowToPage() {
   }
 
   return (
-    <div className="min-h-[calc(100vh-73px)] bg-gray-50">
+    <div className="min-h-[calc(100vh-73px)] bg-gray-50 dark:bg-gray-950">
       {/* Breadcrumb */}
       <div className="max-w-4xl mx-auto px-4 pt-6">
-        <div className="flex items-center gap-2 text-sm text-gray-400">
+        <div className="flex items-center gap-2 text-sm text-gray-400 dark:text-gray-500">
           <Link href="/" className="hover:text-coral transition-colors">Upload</Link>
           <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M9 18l6-6-6-6"/>
           </svg>
-          <span className="text-gray-600 font-medium">How-To Guide</span>
+          <span className="text-gray-600 dark:text-gray-300 font-medium">How-To Guide</span>
         </div>
       </div>
 
       <div className="max-w-4xl mx-auto px-4 py-8">
         {/* Hero Card */}
-        <div className="bg-white border border-gray-200 rounded-xl p-8 shadow-md mb-8 relative overflow-hidden">
+        <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl p-8 shadow-md mb-8 relative overflow-hidden">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-coral to-amber" />
 
           <div className="inline-flex items-center gap-1.5 bg-coral/10 text-coral text-xs font-semibold px-3 py-1 rounded-full mb-4 uppercase tracking-wide">
@@ -35,10 +35,10 @@ export default function HowToPage() {
             Template File
           </div>
 
-          <h1 className="font-serif text-3xl font-bold text-navy tracking-tight mb-3">
+          <h1 className="font-serif text-3xl font-bold text-navy dark:text-gray-100 tracking-tight mb-3">
             Candidate List Template
           </h1>
-          <p className="text-gray-500 text-lg leading-relaxed max-w-xl mb-6">
+          <p className="text-gray-500 dark:text-gray-400 text-lg leading-relaxed max-w-xl mb-6">
             Download our ready-to-fill CSV template, paste in your candidate data, and upload it back to generate personalized rejection emails in minutes.
           </p>
 
@@ -57,7 +57,7 @@ export default function HowToPage() {
             </a>
             <button
               onClick={copyHeaders}
-              className="inline-flex items-center gap-2 border border-gray-200 text-gray-500 font-medium px-4 py-3 rounded-lg hover:border-gray-300 hover:bg-gray-50 transition-all"
+              className="inline-flex items-center gap-2 border border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 font-medium px-4 py-3 rounded-lg hover:border-gray-300 dark:hover:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-800 transition-all"
             >
               <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <rect x="9" y="9" width="13" height="13" rx="2"/>
@@ -67,7 +67,7 @@ export default function HowToPage() {
             </button>
           </div>
 
-          <div className="flex items-center gap-6 pt-4 border-t border-gray-100 text-xs text-gray-400">
+          <div className="flex items-center gap-6 pt-4 border-t border-gray-100 dark:border-gray-800 text-xs text-gray-400 dark:text-gray-500">
             <span className="flex items-center gap-1.5">
               <svg className="w-3.5 h-3.5 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
@@ -98,21 +98,21 @@ export default function HowToPage() {
           iconColor="coral"
           title="Template Preview"
         >
-          <div className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
-            <div className="px-4 py-3 bg-gray-50 border-b border-gray-200 flex items-center justify-between">
-              <div className="flex items-center gap-2 text-sm font-semibold text-gray-600">
+          <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden shadow-sm">
+            <div className="px-4 py-3 bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
+              <div className="flex items-center gap-2 text-sm font-semibold text-gray-600 dark:text-gray-300">
                 <svg className="w-4 h-4 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
                   <polyline points="14 2 14 8 20 8"/>
                 </svg>
                 sample-candidates.csv
               </div>
-              <span className="text-xs text-gray-400">Showing 5 of 15 rows</span>
+              <span className="text-xs text-gray-400 dark:text-gray-500">Showing 5 of 15 rows</span>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-gray-200 bg-white">
+                  <tr className="border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
                     <th className="text-left py-2.5 px-4 font-semibold text-xs uppercase tracking-wider text-gray-400">Name</th>
                     <th className="text-left py-2.5 px-4 font-semibold text-xs uppercase tracking-wider text-gray-400">Email</th>
                     <th className="text-left py-2.5 px-4 font-semibold text-xs uppercase tracking-wider text-gray-400">Position</th>
@@ -129,7 +129,7 @@ export default function HowToPage() {
                 </tbody>
               </table>
             </div>
-            <div className="px-4 py-2.5 text-center text-xs text-gray-400 border-t border-gray-100">
+            <div className="px-4 py-2.5 text-center text-xs text-gray-400 dark:text-gray-500 border-t border-gray-100 dark:border-gray-800">
               + 10 more sample rows in template
             </div>
           </div>
@@ -209,7 +209,7 @@ export default function HowToPage() {
       </div>
 
       {/* Footer */}
-      <footer className="border-t border-gray-200 bg-white py-6 text-center text-sm text-gray-400">
+      <footer className="border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 py-6 text-center text-sm text-gray-400 dark:text-gray-500">
         Need help? <Link href="/settings" className="text-coral font-medium hover:underline">Contact support</Link>
       </footer>
     </div>
@@ -229,7 +229,7 @@ function Section({
 }) {
   const colorClasses = {
     coral: 'bg-coral/10 text-coral',
-    blue: 'bg-blue-50 text-blue-600',
+    blue: 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400',
     green: 'bg-green/10 text-green'
   }
 
@@ -239,7 +239,7 @@ function Section({
         <div className={`w-9 h-9 rounded-lg flex items-center justify-center ${colorClasses[iconColor]}`}>
           {icon}
         </div>
-        <h2 className="font-serif text-xl font-bold text-navy tracking-tight">{title}</h2>
+        <h2 className="font-serif text-xl font-bold text-navy dark:text-gray-100 tracking-tight">{title}</h2>
       </div>
       {children}
     </div>
@@ -262,23 +262,23 @@ function TableRow({
   date: string
 }) {
   const statusColors = {
-    rejected: 'bg-red-50 text-red-700',
-    interview: 'bg-blue-50 text-blue-700',
-    screen: 'bg-amber-50 text-amber-700',
-    applied: 'bg-gray-100 text-gray-600'
+    rejected: 'bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-400',
+    interview: 'bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400',
+    screen: 'bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400',
+    applied: 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400'
   }
 
   return (
-    <tr className="border-b border-gray-100 hover:bg-gray-50">
-      <td className="py-2.5 px-4 font-semibold text-navy">{name}</td>
-      <td className="py-2.5 px-4 text-blue-600 font-mono text-xs">{email}</td>
-      <td className="py-2.5 px-4 text-gray-600">{position}</td>
+    <tr className="border-b border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800">
+      <td className="py-2.5 px-4 font-semibold text-navy dark:text-gray-100">{name}</td>
+      <td className="py-2.5 px-4 text-blue-600 dark:text-blue-400 font-mono text-xs">{email}</td>
+      <td className="py-2.5 px-4 text-gray-600 dark:text-gray-300">{position}</td>
       <td className="py-2.5 px-4">
         <span className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold ${statusColors[statusType]}`}>
           {status}
         </span>
       </td>
-      <td className="py-2.5 px-4 text-gray-500">{date}</td>
+      <td className="py-2.5 px-4 text-gray-500 dark:text-gray-400">{date}</td>
     </tr>
   )
 }
@@ -297,25 +297,25 @@ function ColumnCard({
   tags?: string[]
 }) {
   return (
-    <div className="bg-white border border-gray-200 rounded-lg p-4 hover:border-gray-300 hover:shadow-sm transition-all">
+    <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg p-4 hover:border-gray-300 dark:hover:border-gray-600 hover:shadow-sm transition-all">
       <div className="flex items-center gap-2 mb-1">
-        <span className="font-bold text-navy">{name}</span>
+        <span className="font-bold text-navy dark:text-gray-100">{name}</span>
         {required ? (
           <span className="text-[10px] font-bold text-coral uppercase tracking-wide">Required</span>
         ) : (
-          <code className="text-[11px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-medium">optional</code>
+          <code className="text-[11px] bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 px-1.5 py-0.5 rounded font-medium">optional</code>
         )}
       </div>
-      <p className="text-sm text-gray-500 leading-relaxed">{description}</p>
+      <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{description}</p>
       {example && (
-        <p className="text-xs text-gray-400 mt-1.5">
-          e.g. <code className="bg-gray-50 px-1.5 py-0.5 rounded text-gray-600">{example}</code>
+        <p className="text-xs text-gray-400 dark:text-gray-500 mt-1.5">
+          e.g. <code className="bg-gray-50 dark:bg-gray-800 px-1.5 py-0.5 rounded text-gray-600 dark:text-gray-300">{example}</code>
         </p>
       )}
       {tags && (
         <div className="flex flex-wrap gap-1.5 mt-2">
           {tags.map(tag => (
-            <span key={tag} className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-600">
+            <span key={tag} className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">
               {tag}
             </span>
           ))}
@@ -342,11 +342,11 @@ function Step({
         <div className="w-8 h-8 rounded-full bg-coral text-white flex items-center justify-center text-sm font-bold flex-shrink-0">
           {number}
         </div>
-        {!isLast && <div className="w-0.5 flex-1 bg-gray-200 my-1" />}
+        {!isLast && <div className="w-0.5 flex-1 bg-gray-200 dark:bg-gray-700 my-1" />}
       </div>
       <div className={`pb-6 ${isLast ? '' : ''}`}>
-        <div className="font-bold text-navy leading-8">{title}</div>
-        <p className="text-sm text-gray-500 leading-relaxed">
+        <div className="font-bold text-navy dark:text-gray-100 leading-8">{title}</div>
+        <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
           {children}
         </p>
       </div>
@@ -364,9 +364,9 @@ function Callout({
   children: React.ReactNode
 }) {
   const colors = {
-    green: 'bg-green-50 border-green-200 text-green-800',
-    amber: 'bg-amber-50 border-amber-200 text-amber-800',
-    blue: 'bg-blue-50 border-blue-200 text-blue-800'
+    green: 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800 text-green-800 dark:text-green-300',
+    amber: 'bg-amber-50 dark:bg-amber-900/20 border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300',
+    blue: 'bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800 text-blue-800 dark:text-blue-300'
   }
 
   return (

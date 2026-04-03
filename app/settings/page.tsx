@@ -83,8 +83,8 @@ export default function SettingsPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-8">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-navy mb-2">Settings</h1>
-        <p className="text-gray-600">
+        <h1 className="text-3xl font-bold text-navy dark:text-gray-100 mb-2">Settings</h1>
+        <p className="text-gray-600 dark:text-gray-300">
           Configure your organization settings and email defaults
         </p>
       </div>
@@ -154,11 +154,11 @@ export default function SettingsPage() {
               type="checkbox"
               checked={settings.includeFeedbackLink}
               onChange={(e) => handleChange('includeFeedbackLink', e.target.checked)}
-              className="mt-1 w-4 h-4 text-coral rounded border-gray-300 focus:ring-coral"
+              className="mt-1 w-4 h-4 text-coral rounded border-gray-300 dark:border-gray-600 dark:bg-gray-900 focus:ring-coral"
             />
             <div>
-              <span className="font-medium text-navy">Include feedback request link</span>
-              <p className="text-sm text-gray-500">
+              <span className="font-medium text-navy dark:text-gray-100">Include feedback request link</span>
+              <p className="text-sm text-gray-500 dark:text-gray-400">
                 Let candidates ask questions about their candidacy. Requests appear in your feedback queue.
               </p>
             </div>
@@ -168,11 +168,11 @@ export default function SettingsPage() {
               type="checkbox"
               checked={settings.includeSurveyLink}
               onChange={(e) => handleChange('includeSurveyLink', e.target.checked)}
-              className="mt-1 w-4 h-4 text-coral rounded border-gray-300 focus:ring-coral"
+              className="mt-1 w-4 h-4 text-coral rounded border-gray-300 dark:border-gray-600 dark:bg-gray-900 focus:ring-coral"
             />
             <div>
-              <span className="font-medium text-navy">Include anonymous survey link</span>
-              <p className="text-sm text-gray-500">
+              <span className="font-medium text-navy dark:text-gray-100">Include anonymous survey link</span>
+              <p className="text-sm text-gray-500 dark:text-gray-400">
                 Gather anonymous feedback about your hiring process. View aggregated results in the dashboard.
               </p>
             </div>

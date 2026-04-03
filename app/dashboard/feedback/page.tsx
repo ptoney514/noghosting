@@ -74,8 +74,8 @@ export default function FeedbackQueuePage() {
     <div className="max-w-4xl mx-auto px-4 py-8">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-navy mb-2">Feedback Queue</h1>
-          <p className="text-gray-600">
+          <h1 className="text-3xl font-bold text-navy dark:text-gray-100 mb-2">Feedback Queue</h1>
+          <p className="text-gray-600 dark:text-gray-300">
             Respond to feedback requests from candidates
           </p>
         </div>
@@ -88,15 +88,15 @@ export default function FeedbackQueuePage() {
       <div className="grid grid-cols-3 gap-4 mb-6">
         <Card className="text-center">
           <p className="text-3xl font-bold text-amber">{pendingCount}</p>
-          <p className="text-sm text-gray-500">Pending</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">Pending</p>
         </Card>
         <Card className="text-center">
           <p className="text-3xl font-bold text-green">{respondedCount}</p>
-          <p className="text-sm text-gray-500">Responded</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">Responded</p>
         </Card>
         <Card className="text-center">
-          <p className="text-3xl font-bold text-navy">{requests.length}</p>
-          <p className="text-sm text-gray-500">Total</p>
+          <p className="text-3xl font-bold text-navy dark:text-gray-100">{requests.length}</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">Total</p>
         </Card>
       </div>
 
@@ -113,7 +113,7 @@ export default function FeedbackQueuePage() {
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
               filter === option.value
                 ? 'bg-coral text-white'
-                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
             }`}
           >
             {option.label}
@@ -124,13 +124,13 @@ export default function FeedbackQueuePage() {
       {/* Request List */}
       {filteredRequests.length === 0 ? (
         <Card className="text-center py-12">
-          <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <div className="w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center mx-auto mb-4">
             <svg className="w-8 h-8 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
             </svg>
           </div>
-          <h3 className="font-semibold text-navy mb-1">No feedback requests</h3>
-          <p className="text-sm text-gray-500">
+          <h3 className="font-semibold text-navy dark:text-gray-100 mb-1">No feedback requests</h3>
+          <p className="text-sm text-gray-500 dark:text-gray-400">
             {filter === 'pending'
               ? 'All caught up! No pending requests.'
               : 'No feedback requests yet.'}

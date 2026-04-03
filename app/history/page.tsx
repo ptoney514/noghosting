@@ -61,10 +61,10 @@ export default function HistoryPage() {
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <Breadcrumb items={[{ label: 'History' }]} />
 
-      <h1 className="font-serif text-[28px] font-bold text-navy mb-1">
+      <h1 className="font-serif text-[28px] font-bold text-navy dark:text-gray-100 mb-1">
         Email History
       </h1>
-      <p className="text-[14px] text-navy-500 mb-6">
+      <p className="text-[14px] text-navy-500 dark:text-gray-400 mb-6">
         All rejection emails sent through NoGhosting
       </p>
 
@@ -89,18 +89,18 @@ export default function HistoryPage() {
             placeholder="Search by name, email, or requisition..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg text-[14px] focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition-all"
+            className="w-full pl-10 pr-4 py-2.5 border border-gray-200 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:placeholder-gray-500 rounded-lg text-[14px] focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition-all"
           />
         </div>
-        <div className="flex gap-1 bg-navy-50 rounded-lg p-1">
+        <div className="flex gap-1 bg-navy-50 dark:bg-gray-800 rounded-lg p-1">
           {filterTabs.map((tab) => (
             <button
               key={tab.value}
               onClick={() => setFilter(tab.value)}
               className={`px-3 py-1.5 text-[13px] font-medium rounded-md transition-colors ${
                 filter === tab.value
-                  ? 'bg-white text-navy shadow-sm'
-                  : 'text-navy-500 hover:text-navy'
+                  ? 'bg-white dark:bg-gray-900 text-navy dark:text-gray-100 shadow-sm'
+                  : 'text-navy-500 dark:text-gray-400 hover:text-navy dark:hover:text-gray-100'
               }`}
             >
               {tab.label}
@@ -116,8 +116,8 @@ export default function HistoryPage() {
       )}
 
       {!isLoading && emails.length === 0 && (
-        <div className="bg-white border border-gray-100 rounded-xl shadow-sm p-12 text-center">
-          <div className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4">
+        <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-xl shadow-sm p-12 text-center">
+          <div className="w-16 h-16 bg-gray-50 dark:bg-gray-800 rounded-full flex items-center justify-center mx-auto mb-4">
             <svg
               className="w-8 h-8 text-navy-400"
               fill="none"
@@ -132,8 +132,8 @@ export default function HistoryPage() {
               />
             </svg>
           </div>
-          <h3 className="font-semibold text-navy mb-1">No emails found</h3>
-          <p className="text-sm text-navy-500">
+          <h3 className="font-semibold text-navy dark:text-gray-100 mb-1">No emails found</h3>
+          <p className="text-sm text-navy-500 dark:text-gray-400">
             {search
               ? 'No emails match your search criteria.'
               : 'Sent emails will appear here.'}
@@ -142,24 +142,24 @@ export default function HistoryPage() {
       )}
 
       {!isLoading && emails.length > 0 && (
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+        <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
-                <tr className="border-b border-gray-200 bg-navy-50">
-                  <th className="text-left py-3 px-4 font-medium text-navy-500 text-[13px]">
+                <tr className="border-b border-gray-200 dark:border-gray-700 bg-navy-50 dark:bg-gray-800">
+                  <th className="text-left py-3 px-4 font-medium text-navy-500 dark:text-gray-400 text-[13px]">
                     Name
                   </th>
-                  <th className="text-left py-3 px-4 font-medium text-navy-500 text-[13px]">
+                  <th className="text-left py-3 px-4 font-medium text-navy-500 dark:text-gray-400 text-[13px]">
                     Position
                   </th>
-                  <th className="text-left py-3 px-4 font-medium text-navy-500 text-[13px]">
+                  <th className="text-left py-3 px-4 font-medium text-navy-500 dark:text-gray-400 text-[13px]">
                     Stage
                   </th>
-                  <th className="text-left py-3 px-4 font-medium text-navy-500 text-[13px]">
+                  <th className="text-left py-3 px-4 font-medium text-navy-500 dark:text-gray-400 text-[13px]">
                     Date Sent
                   </th>
-                  <th className="text-left py-3 px-4 font-medium text-navy-500 text-[13px]">
+                  <th className="text-left py-3 px-4 font-medium text-navy-500 dark:text-gray-400 text-[13px]">
                     Subject
                   </th>
                 </tr>
@@ -173,29 +173,29 @@ export default function HistoryPage() {
                       onClick={() =>
                         setExpandedId(isExpanded ? null : email.id)
                       }
-                      className="border-b border-gray-50 cursor-pointer hover:bg-navy-50 transition-colors"
+                      className="border-b border-gray-50 dark:border-gray-800 cursor-pointer hover:bg-navy-50 dark:hover:bg-gray-800 transition-colors"
                     >
                       <td
-                        className="py-3 px-4 font-medium text-navy text-[14px]"
+                        className="py-3 px-4 font-medium text-navy dark:text-gray-100 text-[14px]"
                         colSpan={isExpanded ? 5 : 1}
                       >
                         {isExpanded ? (
                           <div>
                             <div className="flex items-center gap-3 mb-3">
-                              <span className="font-medium text-navy">
+                              <span className="font-medium text-navy dark:text-gray-100">
                                 {email.candidateName}
                               </span>
                               <StageBadge stage={email.stage} />
-                              <span className="text-[12px] text-navy-400">
+                              <span className="text-[12px] text-navy-400 dark:text-gray-500">
                                 {email.position} &middot;{' '}
                                 {formatDate(email.sentAt)}
                               </span>
                             </div>
-                            <div className="bg-navy-50 rounded-lg p-4">
-                              <p className="text-[13px] font-semibold text-navy mb-2">
+                            <div className="bg-navy-50 dark:bg-gray-800 rounded-lg p-4">
+                              <p className="text-[13px] font-semibold text-navy dark:text-gray-100 mb-2">
                                 {email.subject}
                               </p>
-                              <p className="text-[13px] text-navy-600 whitespace-pre-wrap leading-relaxed">
+                              <p className="text-[13px] text-navy-600 dark:text-gray-300 whitespace-pre-wrap leading-relaxed">
                                 {email.body}
                               </p>
                             </div>
@@ -206,13 +206,13 @@ export default function HistoryPage() {
                       </td>
                       {!isExpanded && (
                         <>
-                          <td className="py-3 px-4 text-[13px] text-navy-500">
+                          <td className="py-3 px-4 text-[13px] text-navy-500 dark:text-gray-400">
                             {email.position}
                           </td>
                           <td className="py-3 px-4">
                             <StageBadge stage={email.stage} />
                           </td>
-                          <td className="py-3 px-4 text-[13px] text-navy-500">
+                          <td className="py-3 px-4 text-[13px] text-navy-500 dark:text-gray-400">
                             {formatDate(email.sentAt)}
                           </td>
                           <td className="py-3 px-4 text-[13px] text-navy-500 max-w-xs truncate">

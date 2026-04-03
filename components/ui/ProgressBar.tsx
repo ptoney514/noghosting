@@ -24,12 +24,12 @@ export function ProgressBar({
   return (
     <div className={`w-full ${className}`}>
       {showLabel && (
-        <div className="flex justify-between text-sm text-gray-600 mb-1">
+        <div className="flex justify-between text-sm text-gray-600 dark:text-gray-300 mb-1">
           <span>{value} of {max}</span>
           <span>{percentage}%</span>
         </div>
       )}
-      <div className={`w-full bg-gray-200 rounded-full overflow-hidden ${sizeStyles[size]}`}>
+      <div className={`w-full bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden ${sizeStyles[size]}`}>
         <div
           className="bg-coral h-full rounded-full transition-all duration-300"
           style={{ width: `${percentage}%` }}

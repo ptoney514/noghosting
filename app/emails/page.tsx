@@ -166,8 +166,8 @@ export default function EmailsPage() {
     return (
       <div className="max-w-3xl mx-auto px-4 py-8">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-navy mb-2">Generate Emails</h1>
-          <p className="text-gray-600">
+          <h1 className="text-3xl font-bold text-navy dark:text-gray-100 mb-2">Generate Emails</h1>
+          <p className="text-gray-600 dark:text-gray-300">
             Configure your email settings before we generate personalized rejection emails.
           </p>
         </div>
@@ -179,8 +179,8 @@ export default function EmailsPage() {
                 <span className="text-2xl font-bold text-coral">{candidates.length}</span>
               </div>
               <div>
-                <p className="font-medium text-navy">Candidates selected</p>
-                <p className="text-sm text-gray-500">
+                <p className="font-medium text-navy dark:text-gray-100">Candidates selected</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">
                   AI will generate a personalized email for each
                 </p>
               </div>
@@ -206,7 +206,7 @@ export default function EmailsPage() {
         {isGenerating && (
           <div className="mt-6">
             <ProgressBar value={generationProgress} max={100} />
-            <p className="text-sm text-gray-500 text-center mt-2">
+            <p className="text-sm text-gray-500 dark:text-gray-400 text-center mt-2">
               Generating personalized emails...
             </p>
           </div>
@@ -219,8 +219,8 @@ export default function EmailsPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-navy mb-2">Review Emails</h1>
-        <p className="text-gray-600">
+        <h1 className="text-3xl font-bold text-navy dark:text-gray-100 mb-2">Review Emails</h1>
+        <p className="text-gray-600 dark:text-gray-300">
           Review and approve each email before sending.
         </p>
       </div>
@@ -230,7 +230,7 @@ export default function EmailsPage() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <ProgressBar value={approvedCount} max={emails.length} />
-            <p className="text-sm text-gray-600 mt-2">
+            <p className="text-sm text-gray-600 dark:text-gray-300 mt-2">
               {approvedCount} of {emails.length} emails approved
             </p>
           </div>

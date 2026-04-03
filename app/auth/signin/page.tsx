@@ -12,11 +12,11 @@ function SignInContent() {
   const callbackUrl = searchParams.get('callbackUrl') || '/dashboard/feedback'
 
   return (
-    <div className="min-h-[calc(100vh-73px)] flex items-center justify-center bg-gradient-to-b from-gray-50 to-white">
+    <div className="min-h-[calc(100vh-73px)] flex items-center justify-center bg-gradient-to-b from-gray-50 to-white dark:from-gray-950 dark:to-gray-900">
       <div className="max-w-md w-full px-4">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-navy mb-2">Sign In</h1>
-          <p className="text-gray-600">
+          <h1 className="text-3xl font-bold text-navy dark:text-gray-100 mb-2">Sign In</h1>
+          <p className="text-gray-600 dark:text-gray-300">
             Sign in to access your dashboard, feedback queue, and survey results.
           </p>
         </div>
@@ -51,14 +51,14 @@ function SignInContent() {
 
             <div className="relative">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-gray-200"></div>
+                <div className="w-full border-t border-gray-200 dark:border-gray-700"></div>
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="px-2 bg-white text-gray-500">or</span>
+                <span className="px-2 bg-white dark:bg-gray-900 text-gray-500 dark:text-gray-400">or</span>
               </div>
             </div>
 
-            <p className="text-center text-sm text-gray-500">
+            <p className="text-center text-sm text-gray-500 dark:text-gray-400">
               Authentication is optional. The core features work without signing in.
             </p>
           </div>

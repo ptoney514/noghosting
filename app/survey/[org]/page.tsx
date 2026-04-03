@@ -86,15 +86,15 @@ export default function SurveyPage() {
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h1 className="text-2xl font-bold text-navy mb-2">Thank You!</h1>
-        <p className="text-gray-600 mb-8">
+        <h1 className="text-2xl font-bold text-navy dark:text-gray-100 mb-2">Thank You!</h1>
+        <p className="text-gray-600 dark:text-gray-300 mb-8">
           Your anonymous feedback has been submitted. It will help {orgInfo?.name || 'this company'} improve
           their hiring process for future candidates.
         </p>
 
         {orgInfo?.careersUrl && (
-          <Card className="bg-gray-50 mb-6">
-            <p className="text-sm text-gray-700 mb-3">
+          <Card className="bg-gray-50 dark:bg-gray-800 mb-6">
+            <p className="text-sm text-gray-700 dark:text-gray-300 mb-3">
               Interested in future opportunities?
             </p>
             <Button
@@ -117,16 +117,16 @@ export default function SurveyPage() {
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
       <div className="text-center mb-8">
-        <h1 className="text-3xl font-bold text-navy mb-2">Anonymous Survey</h1>
-        <p className="text-gray-600">
+        <h1 className="text-3xl font-bold text-navy dark:text-gray-100 mb-2">Anonymous Survey</h1>
+        <p className="text-gray-600 dark:text-gray-300">
           Help {orgInfo?.name || 'this company'} improve their hiring process.
           Your responses are completely anonymous.
         </p>
       </div>
 
       {error && (
-        <Card className="bg-red-50 border-red-200 mb-6">
-          <p className="text-red-600">{error}</p>
+        <Card className="bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800 mb-6">
+          <p className="text-red-600 dark:text-red-400">{error}</p>
         </Card>
       )}
 

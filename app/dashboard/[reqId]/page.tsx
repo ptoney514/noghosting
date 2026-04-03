@@ -95,11 +95,11 @@ export default function CandidateListPage() {
 
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
-          <h1 className="font-serif text-[24px] font-bold text-navy">
+          <h1 className="font-serif text-[24px] font-bold text-navy dark:text-gray-100">
             {reqInfo?.title || 'Candidates'}
           </h1>
           {reqInfo?.reqNumber && (
-            <p className="font-mono text-[12px] text-navy-400 mt-0.5">
+            <p className="font-mono text-[12px] text-navy-400 dark:text-gray-500 mt-0.5">
               {reqInfo.reqNumber}
             </p>
           )}
@@ -121,31 +121,31 @@ export default function CandidateListPage() {
       )}
 
       {!isLoading && candidates.length === 0 && (
-        <div className="bg-white border border-gray-100 rounded-xl shadow-sm p-12 text-center">
-          <h3 className="font-semibold text-navy mb-1">No candidates found</h3>
-          <p className="text-sm text-navy-500">
+        <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-xl shadow-sm p-12 text-center">
+          <h3 className="font-semibold text-navy dark:text-gray-100 mb-1">No candidates found</h3>
+          <p className="text-sm text-navy-500 dark:text-gray-400">
             This requisition has no candidates yet.
           </p>
         </div>
       )}
 
       {!isLoading && candidates.length > 0 && (
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+        <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
-                <tr className="border-b border-gray-200 bg-navy-50">
+                <tr className="border-b border-gray-200 dark:border-gray-700 bg-navy-50 dark:bg-gray-800">
                   <th className="w-12 py-3 px-4" />
-                  <th className="text-left py-3 px-4 font-medium text-navy-500 text-[13px]">
+                  <th className="text-left py-3 px-4 font-medium text-navy-500 dark:text-gray-400 text-[13px]">
                     Name
                   </th>
-                  <th className="text-left py-3 px-4 font-medium text-navy-500 text-[13px]">
+                  <th className="text-left py-3 px-4 font-medium text-navy-500 dark:text-gray-400 text-[13px]">
                     Email
                   </th>
-                  <th className="text-left py-3 px-4 font-medium text-navy-500 text-[13px]">
+                  <th className="text-left py-3 px-4 font-medium text-navy-500 dark:text-gray-400 text-[13px]">
                     Stage
                   </th>
-                  <th className="text-left py-3 px-4 font-medium text-navy-500 text-[13px]">
+                  <th className="text-left py-3 px-4 font-medium text-navy-500 dark:text-gray-400 text-[13px]">
                     Email Status
                   </th>
                 </tr>
@@ -157,8 +157,8 @@ export default function CandidateListPage() {
                   return (
                     <tr
                       key={c.id}
-                      className={`border-b border-gray-50 transition-colors ${
-                        isSelected ? 'bg-[#FFF7ED]' : 'hover:bg-navy-50'
+                      className={`border-b border-gray-50 dark:border-gray-800 transition-colors ${
+                        isSelected ? 'bg-[#FFF7ED] dark:bg-brand-900/20' : 'hover:bg-navy-50 dark:hover:bg-gray-800'
                       }`}
                     >
                       <td className="py-3 px-4">
@@ -169,10 +169,10 @@ export default function CandidateListPage() {
                           />
                         )}
                       </td>
-                      <td className="py-3 px-4 font-medium text-navy text-[14px]">
+                      <td className="py-3 px-4 font-medium text-navy dark:text-gray-100 text-[14px]">
                         {c.fullName}
                       </td>
-                      <td className="py-3 px-4 text-[13px] text-navy-500">
+                      <td className="py-3 px-4 text-[13px] text-navy-500 dark:text-gray-400">
                         {c.email}
                       </td>
                       <td className="py-3 px-4">

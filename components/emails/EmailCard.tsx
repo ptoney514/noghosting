@@ -55,19 +55,19 @@ export function EmailCard({
       <div className="flex items-start justify-between mb-4">
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap mb-1">
-            <h3 className="font-semibold text-navy truncate">{email.candidateName}</h3>
+            <h3 className="font-semibold text-navy dark:text-gray-100 truncate">{email.candidateName}</h3>
             <StageBadge stage={email.stage} />
             <Badge variant={statusInfo.variant}>{statusInfo.label}</Badge>
           </div>
-          <p className="text-sm text-gray-500 truncate">{email.candidateEmail}</p>
-          <p className="text-sm text-gray-400">{email.position}</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400 truncate">{email.candidateEmail}</p>
+          <p className="text-sm text-gray-400 dark:text-gray-500">{email.position}</p>
         </div>
       </div>
 
       {/* Subject */}
-      <div className="bg-gray-50 rounded-lg px-4 py-2 mb-4">
-        <p className="text-sm text-gray-500">Subject</p>
-        <p className="font-medium text-navy">{email.subject}</p>
+      <div className="bg-gray-50 dark:bg-gray-800 rounded-lg px-4 py-2 mb-4">
+        <p className="text-sm text-gray-500 dark:text-gray-400">Subject</p>
+        <p className="font-medium text-navy dark:text-gray-100">{email.subject}</p>
       </div>
 
       {/* Body */}
@@ -76,12 +76,12 @@ export function EmailCard({
           <textarea
             value={editedBody}
             onChange={(e) => setEditedBody(e.target.value)}
-            className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-coral min-h-[200px] text-sm"
+            className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-coral min-h-[200px] text-sm"
             rows={10}
           />
         ) : (
           <div
-            className={`text-sm text-gray-700 whitespace-pre-wrap ${
+            className={`text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap ${
               !isExpanded && displayBody.length > 300 ? 'line-clamp-6' : ''
             }`}
           >
@@ -101,12 +101,12 @@ export function EmailCard({
 
       {/* Links Preview */}
       {(email.feedbackLink || email.surveyLink) && (
-        <div className="flex gap-2 mb-4 text-xs text-gray-500">
+        <div className="flex gap-2 mb-4 text-xs text-gray-500 dark:text-gray-400">
           {email.feedbackLink && (
-            <span className="bg-gray-100 px-2 py-1 rounded">Feedback link included</span>
+            <span className="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded">Feedback link included</span>
           )}
           {email.surveyLink && (
-            <span className="bg-gray-100 px-2 py-1 rounded">Survey link included</span>
+            <span className="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded">Survey link included</span>
           )}
         </div>
       )}
